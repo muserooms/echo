@@ -2,7 +2,9 @@
 
 [English](../manual.md)
 
-このページの手順は、`setup-kiosk.sh`がまとめて行います。1つだけ手動で行うとき、確かめるとき、元に戻すときに使ってください。どの手順も、LineageOSとMuseRoomsを入れたEcho Showを、USBデバッグをオンにしてUSBでつないだ状態から始めます。オーバーレイのAPKは、各[リリース](https://github.com/muserooms/echo/releases)にあります。自分で作るときは、`overlays/<名前>/build.sh <出力先>`を実行します（Android SDKのbuild-toolsとプラットフォームが必要です）。
+このページの手順は、`setup-kiosk.sh`（Windowsは`setup-kiosk.ps1`）がまとめて行います。1つだけ手動で行うとき、確かめるとき、元に戻すときに使ってください。どの手順も、LineageOSとMuseRoomsを入れたEcho Showを、USBデバッグをオンにしてUSBでつないだ状態から始めます。オーバーレイのAPKは、各[リリース](https://github.com/muserooms/echo/releases)にあります。自分で作るときは、`overlays/<名前>/build.sh <出力先>`を実行します（Android SDKのbuild-toolsとプラットフォームが必要です）。
+
+コマンドは、MacとLinuxのターミナル用です。`scripts/`のスクリプトは、このリポジトリを`git clone`したフォルダで実行します。Windowsでは、「システム側の設定」と`scripts/`のコマンドはそのままでは動きません（WSLなどが必要です）。
 
 ## MuseRoomsをデバイスオーナーにする
 
@@ -38,7 +40,11 @@ adb shell pm disable-user --user 0 com.android.launcher3
 
 ここからは、端末のシステムの領域を書き換えます。開発者向けオプションで「ルート状態でのデバッグ」をオンにして、`adb root`が使えるようにします。端末をセットアップし直したときは、もう一度行ってください。
 
+途中で`Device or resource busy`と出ることがあります。最後の、書き込みを禁止に戻す行だけの失敗なので、再起動すれば元に戻ります。
+
 ### 上のボタンで画面を休ませる
+
+第1世代（`checkers`）のボタンに合わせた設定です。第2世代（`cronos`）では確かめていないので、効かないことがあります。
 
 1. 開発者向けオプションで「ルート状態でのデバッグ」をオンにします。
 2. 次のコマンドを実行して、端末を再起動します。
@@ -111,6 +117,8 @@ adb reboot
 
 再起動のあと、`adb shell cmd overlay lookup com.android.systemui com.android.systemui:bool/enable_volume_ui`が`false`を返せば有効になっています。
 
+元に戻すときは、`/system/product/overlay/MuseRoomsVolumePanel`のフォルダを削除して再起動してください。
+
 ### ジャケット写真
 
 LineageOS 18.1のBluetoothは、初期設定ではジャケット写真（AVRCPのカバーアート）を受け取りません。受け取るには、Bluetoothのアプリの設定`avrcp_controller_enable_cover_art`をtrueにするオーバーレイ（`overlays/bt-coverart/`）を入れます。ジャケット写真が実際に届くかは、端末がカバーアートを送るかどうかにもよります。
@@ -131,7 +139,7 @@ adb reboot
 
 `rm -rf`の行は、MuseRoomsの0.2.2より前のバージョンで使っていた古い名前（`EchoMuseBtCoverArt`）の同じオーバーレイを消します。
 
-再起動のあと、`adb shell dumpsys bluetooth_manager | grep "Cover Artwork"`が`True`を返せば有効になっています。
+再起動のあと、`adb shell dumpsys bluetooth_manager | grep "Cover Artwork"`が`True`を返せば有効になっています。元に戻すときは、`/system/product/overlay/MuseRoomsBtCoverArt`のフォルダを削除して再起動してください。
 
 それでもジャケット写真が出ず、ログに`Failed to find provider info for com.android.bluetooth.avrcpcontroller.AvrcpCoverArtProvider`と出るときは、写真を渡す部品が無効のままです。次のコマンドで有効にします。この設定は再起動しても残ります。実行するとBluetoothのアプリが起動し直すので、接続している端末は一度切れます。
 
@@ -181,4 +189,16 @@ scripts/install-system-app.sh muse-rooms-vX.Y.Z.apk
 adb shell am broadcast -n io.github.muserooms/io.github.muserooms.service.AdminCommandReceiver -a io.github.muserooms.ACTION_KIOSK_OFF
 ```
 
-デバイスオーナーのアプリは、アンインストールできません。アンインストールする前に、デバイスオーナーを外してください。
+### ふつうのAndroidに戻す
+
+キオスクをやめて、ほかのアプリも使えるようにする手順です。MuseRoomsのペアリングと設定は残ります。
+
+```sh
+adb shell am broadcast -n io.github.muserooms/io.github.muserooms.service.AdminCommandReceiver -a io.github.muserooms.ACTION_KIOSK_REMOVE_OWNER
+adb shell pm enable com.android.launcher3
+adb reboot
+```
+
+`OK: device owner removed`と出れば、デバイスオーナーから外れています。2行目は、無効にしていた標準のホームアプリを戻します。上のボタン、ふちの帯、音量パネル、ジャケット写真の設定は残ります。これも戻すときは、それぞれの節の「元に戻すとき」を参照してください。
+
+MuseRoomsをアンインストールするときも、先にこの手順を行います。デバイスオーナーのアプリは、アンインストールできません。

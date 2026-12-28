@@ -6,6 +6,10 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+- Documents: how to go back from the kiosk to ordinary Android (the standard home app has to be turned
+  on again), sending the SDK token from the computer, the pairing steps as the screen shows them, and
+  what is not tested on the 2nd generation or does not run on Windows.
+
 ## [0.1.4] - 2026-12-28
 
 - `setup-kiosk.ps1` sets up the kiosk from Windows, with the same checks as `setup-kiosk.sh`. It runs in

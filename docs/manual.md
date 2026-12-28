@@ -2,7 +2,9 @@
 
 [日本語](ja/manual.md)
 
-`setup-kiosk.sh` does the steps on this page for you. Use this page to do one by hand, to check one, or to undo it. Each starts from an Echo Show running LineageOS with MuseRooms installed, connected over USB with USB debugging on. The overlay APKs are in each [release](https://github.com/muserooms/echo/releases); to build one yourself, run `overlays/<name>/build.sh <out-dir>` (needs the Android SDK build-tools and a platform).
+`setup-kiosk.sh` (on Windows, `setup-kiosk.ps1`) does the steps on this page for you. Use this page to do one by hand, to check one, or to undo it. Each starts from an Echo Show running LineageOS with MuseRooms installed, connected over USB with USB debugging on. The overlay APKs are in each [release](https://github.com/muserooms/echo/releases); to build one yourself, run `overlays/<name>/build.sh <out-dir>` (needs the Android SDK build-tools and a platform).
+
+The commands are for Terminal on Mac and Linux. Run the scripts in `scripts/` in a `git clone` of this repository. On Windows, the commands of "The system side" and `scripts/` do not work as they are (they need something like WSL).
 
 ## Make MuseRooms the device owner
 
@@ -38,7 +40,11 @@ To undo this, run `adb shell pm enable com.android.launcher3`.
 
 The steps from here change the device's system area. Turn on "Rooted debugging" in Developer options, so that `adb root` works. If you set up the device again, do these steps again.
 
+`Device or resource busy` may appear. Only the last line, which makes the area read-only again, failed; the restart does it.
+
 ### The top button rests the screen
+
+This is made for the button of the 1st generation (`checkers`). It is not tested on the 2nd (`cronos`), where it may do nothing.
 
 1. Turn on "Rooted debugging" in Developer options.
 2. Run the commands below, then restart the device.
@@ -111,6 +117,8 @@ The `rm -rf` line removes the same overlay under its old name (`EchoMuseVolumePa
 
 After the restart, if `adb shell cmd overlay lookup com.android.systemui com.android.systemui:bool/enable_volume_ui` returns `false`, the overlay is working.
 
+To undo it, delete the folder `/system/product/overlay/MuseRoomsVolumePanel` and restart the device.
+
 ### Cover art
 
 By default, Bluetooth on LineageOS 18.1 does not receive cover art (AVRCP cover art). To receive it, install the overlay (`overlays/bt-coverart/`) that sets the Bluetooth app's setting `avrcp_controller_enable_cover_art` to true. Whether cover art actually arrives also depends on whether the device sends it.
@@ -131,7 +139,7 @@ adb reboot
 
 The `rm -rf` line removes the same overlay under its old name (`EchoMuseBtCoverArt`), which MuseRooms versions before 0.2.2 used.
 
-After the restart, if `adb shell dumpsys bluetooth_manager | grep "Cover Artwork"` returns `True`, the overlay is working.
+After the restart, if `adb shell dumpsys bluetooth_manager | grep "Cover Artwork"` returns `True`, the overlay is working. To undo it, delete the folder `/system/product/overlay/MuseRoomsBtCoverArt` and restart the device.
 
 If cover art still does not show and the log says `Failed to find provider info for com.android.bluetooth.avrcpcontroller.AvrcpCoverArtProvider`, the component that passes the pictures is still disabled. Enable it with the commands below. This setting stays after a restart. Running it restarts the Bluetooth app, so connected devices disconnect once.
 
@@ -181,4 +189,16 @@ You can stop the kiosk only over ADB. You cannot stop it from the screen.
 adb shell am broadcast -n io.github.muserooms/io.github.muserooms.service.AdminCommandReceiver -a io.github.muserooms.ACTION_KIOSK_OFF
 ```
 
-You cannot uninstall a device owner app. Remove the device owner before you uninstall it.
+### Go back to ordinary Android
+
+This ends the kiosk, so that you can use other apps too. MuseRooms' pairing and settings stay.
+
+```sh
+adb shell am broadcast -n io.github.muserooms/io.github.muserooms.service.AdminCommandReceiver -a io.github.muserooms.ACTION_KIOSK_REMOVE_OWNER
+adb shell pm enable com.android.launcher3
+adb reboot
+```
+
+`OK: device owner removed` means MuseRooms is no longer the device owner. The second line brings back the standard home app. The settings for the top button, edge bars, volume panel and cover art stay; to undo them too, see "To undo" in each section.
+
+Do this before you uninstall MuseRooms as well: a device owner app cannot be uninstalled.

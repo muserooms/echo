@@ -8,11 +8,11 @@ How to make the Echo Show a machine only for Muse (a kiosk). First finish [Set i
 
 - **The screen is always MuseRooms.** The home screen, lock screen and Android's notifications do not appear.
 - **It keeps itself up to date.** New versions of MuseRooms install by themselves at night.
-- **The button on top rests the screen.** Press it briefly.
+- **The button on top rests the screen.** Press it briefly (tested on the 1st generation).
 - **It is safe to touch.** Nothing on the screen leads to the home screen or resets the device.
 - **Music can show its cover art.** Whether it appears also depends on the phone and the app.
 
-In return, other apps can no longer be used. Android's settings, such as Wi-Fi, open from MuseRooms' settings. Going back needs a computer ([Pause or stop the kiosk](manual.md#pause-or-stop-the-kiosk)).
+In return, other apps can no longer be used. Android's settings, such as Wi-Fi, open from MuseRooms' settings. Going back needs a computer ([Go back to ordinary Android](manual.md#go-back-to-ordinary-android)).
 
 ## Steps
 

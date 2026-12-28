@@ -20,5 +20,5 @@ The app is in [muserooms/android](https://github.com/muserooms/android).
   weaken a check to make a run pass. To try it before a release, stamp a copy into a temporary folder.
   All checks of the device come before the first change; a new requirement goes there too.
 - `.github/workflows/release.yml` runs on a `vX.Y.Z` tag: it checks CHANGELOG.md has a
-  `## [X.Y.Z]` section, builds the overlays and publishes them with `setup-kiosk.sh` and
-  `SHA256SUMS`. To release: move Unreleased into a dated section, commit, then push a signed tag.
+  `## [X.Y.Z]` section, builds the overlays and publishes them with `setup-kiosk.sh`,
+  `setup-kiosk.ps1` and `SHA256SUMS`. To release: move Unreleased into a dated section, commit, then push a signed tag.

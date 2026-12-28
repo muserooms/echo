@@ -31,16 +31,18 @@
    scripts/install-system-app.sh --revert
    ```
 
+   このスクリプトはMacとLinux用です。先に「ルート状態でのデバッグ」をオンにしてください。
+
 3. Echo Showを電源とパソコンにつなぎ、次のコマンドでTWRPを起動します。
 
    ```sh
    adb reboot recovery
    ```
 
-4. 「Advanced」→「ADB Sideload」を選び、パソコンから新しいファイルを送ります。**「Format Data」は行わないでください。**データが消えます。
+4. 「Advanced」→「ADB Sideload」を選び、パソコンから新しいファイルを送ります。ファイル名は、自分のものに置き換えてください。**「Format Data」は行わないでください**。データが消えます。
 
    ```sh
-   adb sideload <新しいファイル>.zip
+   adb sideload lineage-18.1-20261101-UNOFFICIAL-checkers.zip
    ```
 
 5. エラーが出ていないことを確かめて、「Reboot System」を選びます。

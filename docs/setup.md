@@ -124,16 +124,16 @@ This lets the computer set up the Echo Show.
 
    ```sh
    adb install -r -g muse-rooms-v*.apk
-   adb shell appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
-   adb shell am start -n io.github.muserooms/io.github.muserooms.ui.MainActivity
+   adb shell -n appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
+   adb shell -n am start -n io.github.muserooms/io.github.muserooms.ui.MainActivity
    ```
 
    Windows:
 
    ```powershell
    adb install -r -g (Get-Item muse-rooms-v*.apk).FullName
-   adb shell appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
-   adb shell am start -n io.github.muserooms/io.github.muserooms.ui.MainActivity
+   adb shell -n appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
+   adb shell -n am start -n io.github.muserooms/io.github.muserooms.ui.MainActivity
    ```
 
 When MuseRooms appears on the Echo Show's screen, it is installed.
@@ -143,10 +143,27 @@ When MuseRooms appears on the Echo Show's screen, it is installed.
 When MuseRooms starts, it shows its setup on the screen.
 
 1. On a computer or phone, open [gadgets.muse.ai](https://gadgets.muse.ai/settings/sdk-tokens) and make an SDK token (`mgst_…`). Treat it like a password and do not show it to anyone.
-2. Enter the token on the Echo Show's screen.
-3. In the Muse app on your phone, open Settings > Devices > Developer mode and turn on "Allow community devices".
-4. Add a device in the Muse app, and choose the `MuseGadget…` shown on the Echo Show's screen.
-5. On the Echo Show, choose a passcode for opening the settings.
+2. Register the token on the Echo Show. It is 48 characters long, so sending it from the computer is easiest. With the Echo Show still connected, run this line, paste the token and press Enter. What you paste does not show.
+
+   Mac and Linux:
+
+   ```sh
+   curl --proto '=https' --tlsv1.2 -fLO https://raw.githubusercontent.com/muserooms/echo/main/scripts/set-sdk-token.sh && sh set-sdk-token.sh
+   ```
+
+   Windows:
+
+   ```powershell
+   curl.exe --proto '=https' --tlsv1.2 -fLO https://raw.githubusercontent.com/muserooms/echo/main/scripts/set-sdk-token.ps1; if ($?) { powershell -ExecutionPolicy Bypass -File set-sdk-token.ps1 }
+   ```
+
+   You can also type it on the Echo Show, with "Enter on screen".
+
+3. On the Echo Show, press "Next", then "Start" to start pairing. It stays open for 10 minutes.
+4. Turn on Bluetooth on your phone. In the Muse app, open Settings > Devices > Developer mode and turn on "Allow community devices".
+5. In the Muse app, choose "Add Device" and the `MuseGadget…` shown on the Echo Show's screen. Check the Wi-Fi and go on.
+6. On the Echo Show, choose a passcode (4 to 8 digits) for opening the settings. You can also choose "Later".
+7. Press "Start".
 
 When the idle screen appears, you are done. Say "Hey Muse" to try it. The MuseRooms [user guide](https://github.com/muserooms/android/blob/main/docs/user-guide.md) explains how to use it.
 

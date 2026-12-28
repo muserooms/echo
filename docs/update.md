@@ -31,16 +31,18 @@ How to move to a newer build of the same LineageOS 18.1. No data is erased, so M
    scripts/install-system-app.sh --revert
    ```
 
+   This script is for Mac and Linux. Turn on "Rooted debugging" first.
+
 3. Connect the Echo Show to power and to the computer, and start TWRP with:
 
    ```sh
    adb reboot recovery
    ```
 
-4. Choose Advanced → ADB Sideload and send the new file from the computer. **Do not run Format Data**: it erases your data.
+4. Choose Advanced → ADB Sideload and send the new file from the computer. Replace the file name with yours. **Do not run Format Data**: it erases your data.
 
    ```sh
-   adb sideload <new file>.zip
+   adb sideload lineage-18.1-20261101-UNOFFICIAL-checkers.zip
    ```
 
 5. Check that there is no error, and choose Reboot System.

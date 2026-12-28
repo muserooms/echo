@@ -124,16 +124,16 @@ Echo Showの画面で、初期設定を進めてWi-Fiにつなぎます。Google
 
    ```sh
    adb install -r -g muse-rooms-v*.apk
-   adb shell appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
-   adb shell am start -n io.github.muserooms/io.github.muserooms.ui.MainActivity
+   adb shell -n appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
+   adb shell -n am start -n io.github.muserooms/io.github.muserooms.ui.MainActivity
    ```
 
    Windows:
 
    ```powershell
    adb install -r -g (Get-Item muse-rooms-v*.apk).FullName
-   adb shell appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
-   adb shell am start -n io.github.muserooms/io.github.muserooms.ui.MainActivity
+   adb shell -n appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
+   adb shell -n am start -n io.github.muserooms/io.github.muserooms.ui.MainActivity
    ```
 
 Echo Showの画面にMuseRoomsが出れば、入っています。
@@ -143,10 +143,27 @@ Echo Showの画面にMuseRoomsが出れば、入っています。
 MuseRoomsが立ち上がると、セットアップが画面に出ます。
 
 1. パソコンかスマホで[gadgets.muse.ai](https://gadgets.muse.ai/settings/sdk-tokens)を開き、SDKトークン（`mgst_…`）を作ります。トークンはパスワードと同じように扱い、ほかの人に見せないでください。
-2. Echo Showの画面で、トークンを入力します。
-3. スマホのMuseアプリで、設定 > デバイス > 開発者モードを開き、「コミュニティデバイスを許可」をオンにします。
-4. Museアプリでデバイスを追加し、Echo Showの画面に出ている`MuseGadget…`を選びます。
-5. Echo Showで、設定を開くときのパスコードを決めます。
+2. トークンをEcho Showに登録します。48文字あるので、パソコンから送るのが簡単です。Echo Showをつないだまま、次の1行を実行し、トークンを貼り付けてEnterを押します。貼り付けた文字は、画面に出ません。
+
+   MacとLinux:
+
+   ```sh
+   curl --proto '=https' --tlsv1.2 -fLO https://raw.githubusercontent.com/muserooms/echo/main/scripts/set-sdk-token.sh && sh set-sdk-token.sh
+   ```
+
+   Windows:
+
+   ```powershell
+   curl.exe --proto '=https' --tlsv1.2 -fLO https://raw.githubusercontent.com/muserooms/echo/main/scripts/set-sdk-token.ps1; if ($?) { powershell -ExecutionPolicy Bypass -File set-sdk-token.ps1 }
+   ```
+
+   Echo Showの画面の「画面で入力」から、直接入力することもできます。
+
+3. Echo Showの画面で「次へ」に進み、「受付を開始」を押します。受付は10分間です。
+4. スマホのBluetoothをオンにします。Museアプリの設定 > デバイス > 開発者モードで、「Allow community devices」（コミュニティデバイスを許可）をオンにします。
+5. Museアプリの「Add Device」（デバイスを追加）で、Echo Showの画面に出ている`MuseGadget…`を選びます。Wi-Fiを確かめて進めます。
+6. Echo Showで、設定を開くときのパスコード（4〜8桁の数字）を決めます。「あとで」を選んでもかまいません。
+7. 「はじめる」を押します。
 
 待機画面になったら完了です。「Hey Muse」と話しかけてみてください。使い方は、MuseRoomsの[使い方](https://github.com/muserooms/android/blob/main/docs/ja/user-guide.md)で説明しています。
 
