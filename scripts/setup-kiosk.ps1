@@ -56,7 +56,16 @@ function Get-File([string]$file, [string]$url) {
     & $script:CurlExe --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL -o $file $url
     return $LASTEXITCODE -eq 0
 }
-function Get-Sha([string]$file) { return (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() }
+function ConvertTo-Sha($data) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { return ([BitConverter]::ToString($sha.ComputeHash($data)) -replace '-', '').ToLowerInvariant() }
+    finally { $sha.Dispose() }
+}
+# Not Get-FileHash: 5.1 cannot find it when it is started from PowerShell 7.
+function Get-Sha([string]$file) {
+    $stream = [IO.File]::OpenRead($file)
+    try { return ConvertTo-Sha $stream } finally { $stream.Dispose() }
+}
 
 function Test-Installed { return (Invoke-Shell "pm path $Pkg") -match '^package:' }
 
@@ -97,9 +106,7 @@ function Get-InstalledCert {
     if (-not $hex -or $hex.Length % 2) { return '' }
     $bytes = New-Object byte[] ($hex.Length / 2)
     for ($i = 0; $i -lt $bytes.Length; $i++) { $bytes[$i] = [Convert]::ToByte($hex.Substring($i * 2, 2), 16) }
-    $sha = [Security.Cryptography.SHA256]::Create()
-    try { return ([BitConverter]::ToString($sha.ComputeHash($bytes)) -replace '-', '').ToLowerInvariant() }
-    finally { $sha.Dispose() }
+    return ConvertTo-Sha $bytes
 }
 
 # Whether Developer options > Rooted debugging is on, as the service behind it says.
