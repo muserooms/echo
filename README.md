@@ -33,7 +33,7 @@ MuseRooms cannot be installed on an Echo Show as you buy it. You replace the OS 
 - **Do not connect it to Wi-Fi until it is unlocked.** An automatic update from Amazon can make unlocking impossible.
 - **Alexa will no longer work,** and the data on the device is erased.
 - **If something fails, the device may no longer start.** You do this at your own risk.
-- **You need a computer (macOS or Linux) and a USB cable,** and the Muse app on your phone.
+- **You need a computer (Windows, Mac or Linux) and a USB cable,** and the Muse app on your phone.
 
 ## The steps
 

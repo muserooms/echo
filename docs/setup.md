@@ -18,8 +18,16 @@ If LineageOS is already installed, start from step 2. After step 4 you can talk 
 ## What you need
 
 - An unlocked Echo Show 5 that can start TWRP (the screen used to replace the OS): 1st generation (`checkers`) or 2nd generation (`cronos`).
-- A computer (macOS or Linux). You paste the commands into the Terminal app.
-- `adb` on the computer: the tool that controls the Echo Show from it. On a Mac with [Homebrew](https://brew.sh/), run `brew install --cask android-platform-tools`; on Ubuntu or Debian, `sudo apt install adb`. Otherwise download it from [Google's page](https://developer.android.com/tools/releases/platform-tools). When `adb version` prints a number, it is ready.
+- A computer (Windows, Mac or Linux). You paste the commands into Terminal on Mac and Linux, or PowerShell on Windows.
+- `adb` on the computer: the tool that controls the Echo Show from it. After installing it, open a new window and run `adb version`. When it prints a number, it is ready.
+
+  | Computer | How to install it |
+  | --- | --- |
+  | Windows | `winget install Google.PlatformTools` |
+  | Mac ([Homebrew](https://brew.sh/)) | `brew install --cask android-platform-tools` |
+  | Ubuntu, Debian | `sudo apt install adb` |
+  | Others | Download it from [Google's page](https://developer.android.com/tools/releases/platform-tools) |
+
 - A USB cable that carries data, and the Echo Show's power adapter.
 - A Muse account, and the Muse app on your phone.
 
@@ -43,8 +51,16 @@ MuseRooms is tested on v0.9 for the 1st generation.
 
 After downloading, check that the file is intact. If the text this command prints is the same as the `sha256sum` on the download page, it is fine. If not, download it again.
 
+Mac and Linux:
+
 ```sh
 shasum -a 256 lineage-18.1-*.zip
+```
+
+Windows (upper and lower case do not matter):
+
+```powershell
+Get-FileHash lineage-18.1-*.zip
 ```
 
 ### Write it
@@ -88,16 +104,34 @@ This lets the computer set up the Echo Show.
 ## 3. Install MuseRooms
 
 1. On the computer, download `muse-rooms-vX.Y.Z.apk` and `SHA256SUMS` from the newest [MuseRooms release](https://github.com/muserooms/android/releases/latest) into a new, empty folder. `X.Y.Z` is a number.
-2. In a terminal, go to that folder and check that the file is intact. `OK` means it is fine.
+2. In Terminal or PowerShell, go to that folder and check that the file is intact.
+
+   Mac and Linux (`OK` means it is fine):
 
    ```sh
    shasum -a 256 -c SHA256SUMS
    ```
 
+   Windows (`True` means it is fine):
+
+   ```powershell
+   (Get-FileHash muse-rooms-v*.apk).Hash -eq (Get-Content SHA256SUMS).Split()[0]
+   ```
+
 3. With the Echo Show still connected, paste and run these three lines.
+
+   Mac and Linux:
 
    ```sh
    adb install -r -g muse-rooms-v*.apk
+   adb shell appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
+   adb shell am start -n io.github.muserooms/io.github.muserooms.ui.MainActivity
+   ```
+
+   Windows:
+
+   ```powershell
+   adb install -r -g (Get-Item muse-rooms-v*.apk).FullName
    adb shell appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
    adb shell am start -n io.github.muserooms/io.github.muserooms.ui.MainActivity
    ```
@@ -124,7 +158,7 @@ You can also keep the Echo Show only for Muse, with the screen always on MuseRoo
 
 | Message or problem | What to do |
 | --- | --- |
-| `adb devices` shows nothing, `No device is connected` | Check that the USB cable carries data, and that "USB debugging" in step 2 is on. |
+| `adb devices` shows nothing, `No device is connected` | Check that the USB cable carries data, and that "USB debugging" in step 2 is on. Windows may need the [Google USB Driver](https://developer.android.com/studio/run/win-usb). |
 | `unauthorized`, `has not allowed this computer` | Allow USB debugging on the Echo Show's screen. If it does not ask, unplug the cable and plug it in again. |
 | `adb sideload` does not find the device | Check that ADB Sideload is started in TWRP, and plug the cable in again. When `adb devices` shows `sideload`, you can send the file. |
 | An error appears while writing | Do not restart. Check that the file is for your generation and that its `sha256sum` matches. If you cannot find the cause, note the error and look it up on the XDA page. |

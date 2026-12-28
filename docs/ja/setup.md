@@ -18,8 +18,16 @@ LineageOSがもう入っているときは、2から始めてください。4ま
 ## 用意するもの
 
 - アンロックして、TWRP（OSを入れ替えるための画面）を起動できるEcho Show 5。第1世代（`checkers`）か第2世代（`cronos`）。
-- パソコン（macOSかLinux）。コマンドは「ターミナル」というアプリに貼り付けて実行します。
-- パソコンに入れる`adb`。パソコンからEcho Showを操作するための道具です。Macで[Homebrew](https://brew.sh/)を使っているなら`brew install --cask android-platform-tools`、UbuntuやDebianなら`sudo apt install adb`で入ります。そのほかは[Googleのページ](https://developer.android.com/tools/releases/platform-tools)からダウンロードします。`adb version`を実行して番号が出れば、使える状態です。
+- パソコン（Windows、Mac、Linux）。コマンドは、MacとLinuxでは「ターミナル」、Windowsでは「PowerShell」に貼り付けて実行します。
+- パソコンに入れる`adb`。パソコンからEcho Showを操作するための道具です。入れたあと、新しく開いた画面で`adb version`を実行して番号が出れば、使える状態です。
+
+  | パソコン | 入れ方 |
+  | --- | --- |
+  | Windows | `winget install Google.PlatformTools` |
+  | Mac（[Homebrew](https://brew.sh/)） | `brew install --cask android-platform-tools` |
+  | Ubuntu、Debian | `sudo apt install adb` |
+  | そのほか | [Googleのページ](https://developer.android.com/tools/releases/platform-tools)からダウンロード |
+
 - データ通信ができるUSBケーブルと、Echo Showの電源アダプター。
 - Museのアカウントと、スマホのMuseアプリ。
 
@@ -43,8 +51,16 @@ MuseRoomsは、第1世代のv0.9で動作を確かめています。
 
 ダウンロードしたら、ファイルが壊れていないか確かめます。次のコマンドで出る文字列が、配布ページの`sha256sum`と同じなら問題ありません。違うときは、ダウンロードし直してください。
 
+MacとLinux:
+
 ```sh
 shasum -a 256 lineage-18.1-*.zip
+```
+
+Windows（大文字と小文字の違いは気にしなくてかまいません）:
+
+```powershell
+Get-FileHash lineage-18.1-*.zip
 ```
 
 ### 書き込む
@@ -88,16 +104,34 @@ Echo Showの画面で、初期設定を進めてWi-Fiにつなぎます。Google
 ## 3. MuseRoomsを入れる
 
 1. パソコンで、MuseRoomsの[最新のリリース](https://github.com/muserooms/android/releases/latest)から、`muse-rooms-vX.Y.Z.apk`と`SHA256SUMS`を、空の新しいフォルダにダウンロードします。`X.Y.Z`は番号です。
-2. ターミナルでそのフォルダに移り、ファイルが壊れていないか確かめます。`OK`と出れば問題ありません。
+2. ターミナルかPowerShellでそのフォルダに移り、ファイルが壊れていないか確かめます。
+
+   MacとLinux（`OK`と出れば問題ありません）:
 
    ```sh
    shasum -a 256 -c SHA256SUMS
    ```
 
+   Windows（`True`と出れば問題ありません）:
+
+   ```powershell
+   (Get-FileHash muse-rooms-v*.apk).Hash -eq (Get-Content SHA256SUMS).Split()[0]
+   ```
+
 3. Echo Showをつないだまま、次の3行を貼り付けて実行します。
+
+   MacとLinux:
 
    ```sh
    adb install -r -g muse-rooms-v*.apk
+   adb shell appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
+   adb shell am start -n io.github.muserooms/io.github.muserooms.ui.MainActivity
+   ```
+
+   Windows:
+
+   ```powershell
+   adb install -r -g (Get-Item muse-rooms-v*.apk).FullName
    adb shell appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
    adb shell am start -n io.github.muserooms/io.github.muserooms.ui.MainActivity
    ```
@@ -124,7 +158,7 @@ Echo ShowをMuse専用にして、画面をいつもMuseRoomsにしておくこ�
 
 | 表示や症状 | すること |
 | --- | --- |
-| `adb devices`に何も出ない、`No device is connected` | データ通信ができるUSBケーブルか確かめます。手順2の「USBデバッグ」がオンかも確かめます。 |
+| `adb devices`に何も出ない、`No device is connected` | データ通信ができるUSBケーブルか確かめます。手順2の「USBデバッグ」がオンかも確かめます。Windowsでは、[Google USBドライバー](https://developer.android.com/studio/run/win-usb)が必要なことがあります。 |
 | `unauthorized`、`has not allowed this computer` | Echo Showの画面で、USBデバッグを許可します。確認が出ていなければ、ケーブルを挿し直します。 |
 | `adb sideload`で端末が見つからない | TWRPで「ADB Sideload」の受信を始めているか確かめ、ケーブルを挿し直します。`adb devices`に`sideload`と出れば送れます。 |
 | 書き込み中にエラーが出た | 再起動せずに、ファイルが自分の世代のものか、`sha256sum`が合っているかを確かめます。原因がわからないときは、エラーの表示を控えて、XDAのページで調べてください。 |

@@ -11,6 +11,9 @@ The app is in [muserooms/android](https://github.com/muserooms/android).
 - The app's name is MuseRooms, one word.
 - Scripts are POSIX `sh` and pass `shellcheck -s sh`. They stop at the first failure and say why,
   and never touch the device while a MuseRooms conversation is on.
+- `setup-kiosk.ps1` is `setup-kiosk.sh` for Windows: change both together. It must run in Windows
+  PowerShell 5.1: ASCII only, and no double quotes in what is passed to adb. Run
+  `python3 tests/test_setup.py sh` and `... pwsh`; `.github/workflows/test.yml` also runs 5.1.
 - `setup-kiosk.sh` must stay safe to run again: each step checks whether it is already done.
 - `setup-kiosk.sh` installs only what it has checked: overlay checksums stamped in by
   `scripts/stamp-setup.sh`, HTTPS only, the MuseRooms release certificate, an Echo Show 5. Never

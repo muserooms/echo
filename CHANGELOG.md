@@ -6,6 +6,11 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+- `setup-kiosk.ps1` sets up the kiosk from Windows, with the same checks as `setup-kiosk.sh`. It runs in
+  the Windows PowerShell that comes with Windows. The documents show the commands for Windows too.
+- `setup-kiosk.sh` waits until adb has become root before it decides that Rooted debugging is off.
+- Both setup scripts are tested against a pretend Echo Show on Linux, macOS and Windows.
+
 ## [0.1.3] - 2026-12-28
 
 - `setup-kiosk.sh` downloads what it needs, so setting up is one line in a terminal.

@@ -1,0 +1,31 @@
+name: Test
+
+# Runs both setup scripts against a pretend Echo Show, on the systems people run them on.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.shell }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, shell: sh}
+          - {os: macos-latest, shell: sh}
+          # Windows PowerShell 5.1, which comes with Windows, and PowerShell 7.
+          - {os: windows-latest, shell: powershell}
+          - {os: windows-latest, shell: pwsh}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check the shell scripts
+        if: matrix.os == 'ubuntu-latest'
+        run: shellcheck -S warning -s sh scripts/*.sh
+      - name: Test the setup script
+        run: python3 tests/test_setup.py ${{ matrix.shell }}

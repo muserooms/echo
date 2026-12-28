@@ -1,5 +1,6 @@
 #!/bin/sh
-# Sets up an Echo Show running LineageOS as a MuseRooms kiosk, in one go.
+# Sets up an Echo Show running LineageOS as a MuseRooms kiosk, in one go. For macOS and Linux;
+# setup-kiosk.ps1 does the same on Windows. Change both together.
 #
 #   sh setup-kiosk.sh                  the newest MuseRooms from github.com/muserooms/android
 #   sh setup-kiosk.sh <muserooms.apk>  a MuseRooms APK of your own
@@ -158,12 +159,15 @@ trap 'rm -rf "$tmp"; run_adb unroot >/dev/null 2>&1 || true' EXIT
 trap 'exit 130' INT TERM
 cd "$tmp"
 run_adb root >/dev/null 2>&1 || true
-# adb drops the connection for a moment here, whether or not it becomes root.
+# Whether Developer options > Rooted debugging is on, as the service behind it says.
+root_setting() { run_adb shell service call adbroot_service 2 2>/dev/null | grep -q '00000000 00000001'; }
+# adb drops the connection for a moment here; with the setting on, wait until it is root.
 uid=
 for _ in 1 2 3 4 5 6 7 8 9 10; do
     sleep 1
     uid=$(run_adb shell id -u 2>/dev/null | tr -d '\r' || true)
-    [ -z "$uid" ] || break
+    [ "$uid" != 0 ] || break
+    [ -z "$uid" ] || root_setting || break
 done
 if [ "$uid" = 0 ]; then
     ok "Rooted debugging is on"

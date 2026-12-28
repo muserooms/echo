@@ -38,18 +38,19 @@ jobs:
           # With the tag and the overlays' checksums written into it.
           sh scripts/stamp-setup.sh "$GITHUB_REF_NAME" "$out"
           cd "$out"
-          sha256sum MuseRoomsNoBars.apk MuseRoomsVolumePanel.apk MuseRoomsBtCoverArt.apk setup-kiosk.sh > SHA256SUMS
+          sha256sum MuseRoomsNoBars.apk MuseRoomsVolumePanel.apk MuseRoomsBtCoverArt.apk setup-kiosk.sh setup-kiosk.ps1 > SHA256SUMS
       - name: Attest that this workflow built the files
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
             ${{ runner.temp }}/out/*.apk
             ${{ runner.temp }}/out/setup-kiosk.sh
+            ${{ runner.temp }}/out/setup-kiosk.ps1
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "$RUNNER_TEMP/out"
           gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" \
-            setup-kiosk.sh MuseRoomsNoBars.apk MuseRoomsVolumePanel.apk MuseRoomsBtCoverArt.apk SHA256SUMS \
+            setup-kiosk.sh setup-kiosk.ps1 MuseRoomsNoBars.apk MuseRoomsVolumePanel.apk MuseRoomsBtCoverArt.apk SHA256SUMS \
             --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"

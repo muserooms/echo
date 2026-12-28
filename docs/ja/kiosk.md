@@ -18,11 +18,21 @@ Echo Showを、Muse専用の機械（キオスク）にする手順です。先�
 
 1. Echo Showに、Googleなどのアカウントが入っていないことを確かめます。「設定」→「アカウント」で見られます。入っていたら削除します。
 2. 「設定」→「システム」→「詳細設定」→「開発者向けオプション」を開き、「ルート状態でのデバッグ」（英語では「Rooted debugging」）をオンにします。
-3. Echo ShowをUSBでパソコンにつなぎ、ターミナルに次の1行を貼り付けて実行します。
+3. Echo ShowをUSBでパソコンにつなぎ、次の1行を貼り付けて実行します。
+
+   MacとLinux（ターミナル）:
 
    ```sh
    curl --proto '=https' --tlsv1.2 -fLO https://github.com/muserooms/echo/releases/latest/download/setup-kiosk.sh && sh setup-kiosk.sh
    ```
+
+   Windows（PowerShell）:
+
+   ```powershell
+   curl.exe --proto '=https' --tlsv1.2 -fLO https://github.com/muserooms/echo/releases/latest/download/setup-kiosk.ps1; if ($?) { powershell -ExecutionPolicy Bypass -File setup-kiosk.ps1 }
+   ```
+
+   `-ExecutionPolicy Bypass`は、このスクリプトを1回だけ実行できるようにする指定です。Windowsの設定は変わりません。
 
 必要なファイルは、スクリプトが自動でダウンロードします。次のように進みます。
 
@@ -42,7 +52,7 @@ Echo Showを、Muse専用の機械（キオスク）にする手順です。先�
 | `Rooted debugging is off` | 「ルート状態でのデバッグ」をオンにします。 |
 | `not a release build` | 自分でビルドしたMuseRoomsが入っています。リリース版で上書きできないので、先にアンインストールします。ペアリングと設定は消えます。 |
 | `A conversation may be on` | Museとの会話を終えてから、もう一度実行します。 |
-| `is not the file of release` | ファイルが壊れているか、別のものです。`setup-kiosk.sh`と同じフォルダにオーバーレイのAPKがあれば消して、もう一度実行します。 |
+| `is not the file of release` | ファイルが壊れているか、別のものです。スクリプトと同じフォルダにオーバーレイのAPKがあれば消して、もう一度実行します。 |
 | `This is not an Echo Show 5` | つないだ端末がEcho Show 5か、LineageOSで起動しているかを確かめます。 |
 | `not signed with the MuseRooms release certificate` | 配布元のMuseRoomsではないおそれがあります。使わずに、[Issue](https://github.com/muserooms/echo/issues)で知らせてください。 |
 
@@ -89,7 +99,7 @@ root権限を使わない設定と、使う設定があります。
 
 最後に、「ルート状態でのデバッグ」をオフにするかを聞きます。Enterを押すと、オフに戻します。オンのままだと、許可したパソコンから端末のすべてを変更できるので、オフをおすすめします。
 
-スクリプト自体が、このリポジトリのGitHub Actionsで作られたものかも確かめられます。[GitHub CLI](https://cli.github.com/)で、実行する前に次のコマンドを使います（v0.1.3以降）。
+スクリプト自体が、このリポジトリのGitHub Actionsで作られたものかも確かめられます。[GitHub CLI](https://cli.github.com/)で、実行する前に次のコマンドを使います。Windowsでは、`setup-kiosk.ps1`に置き換えてください。
 
 ```sh
 gh attestation verify setup-kiosk.sh -R muserooms/echo

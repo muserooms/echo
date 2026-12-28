@@ -18,11 +18,21 @@ In return, other apps can no longer be used. Android's settings, such as Wi-Fi, 
 
 1. Check that the Echo Show has no Google or other account, in Settings → Accounts. Remove any that are there.
 2. Open Settings → System → Advanced → Developer options and turn on "Rooted debugging".
-3. Connect the Echo Show to the computer by USB, and paste this line into a terminal:
+3. Connect the Echo Show to the computer by USB, then paste and run one line.
+
+   Mac and Linux (Terminal):
 
    ```sh
    curl --proto '=https' --tlsv1.2 -fLO https://github.com/muserooms/echo/releases/latest/download/setup-kiosk.sh && sh setup-kiosk.sh
    ```
+
+   Windows (PowerShell):
+
+   ```powershell
+   curl.exe --proto '=https' --tlsv1.2 -fLO https://github.com/muserooms/echo/releases/latest/download/setup-kiosk.ps1; if ($?) { powershell -ExecutionPolicy Bypass -File setup-kiosk.ps1 }
+   ```
+
+   `-ExecutionPolicy Bypass` lets this script run this one time. It does not change Windows' settings.
 
 The script downloads what it needs. It goes like this:
 
@@ -42,7 +52,7 @@ If it stops, look up the reason after `NG` or `ERROR:` in [If something goes wro
 | `Rooted debugging is off` | Turn on "Rooted debugging". |
 | `not a release build` | A MuseRooms you built yourself is installed. The release cannot replace it, so uninstall it first; its pairing and settings are lost. |
 | `A conversation may be on` | End the conversation with Muse, then run it again. |
-| `is not the file of release` | The file is damaged or a different one. If overlay APKs are in the same folder as `setup-kiosk.sh`, delete them, then run it again. |
+| `is not the file of release` | The file is damaged or a different one. If overlay APKs are in the same folder as the script, delete them, then run it again. |
 | `This is not an Echo Show 5` | Check that the connected device is an Echo Show 5 and has started LineageOS. |
 | `not signed with the MuseRooms release certificate` | It may not be the real MuseRooms. Do not use it, and tell us in an [issue](https://github.com/muserooms/echo/issues). |
 
@@ -89,7 +99,7 @@ It also checks the files it installs. Every download goes over HTTPS.
 
 At the end it asks whether to turn "Rooted debugging" off. Press Enter to turn it off. We recommend off: while it is on, a computer you allowed can change anything on the device.
 
-You can also check that the script itself was made by this repository's GitHub Actions. With the [GitHub CLI](https://cli.github.com/), run this before you run the script (v0.1.3 or later):
+You can also check that the script itself was made by this repository's GitHub Actions. With the [GitHub CLI](https://cli.github.com/), run this before you run the script (on Windows, with `setup-kiosk.ps1`):
 
 ```sh
 gh attestation verify setup-kiosk.sh -R muserooms/echo
