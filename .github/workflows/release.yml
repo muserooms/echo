@@ -28,6 +28,9 @@ jobs:
             -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 \
             -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          # Against Android 11 (API 30), the platform the Echo Show runs, not whatever preview is newest.
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-30" >/dev/null
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-30/android.jar"
           out="$RUNNER_TEMP/out"
           for o in nobars volume-panel bt-coverart; do sh "overlays/$o/build.sh" "$out"; done
           cp scripts/setup-kiosk.sh "$out/"

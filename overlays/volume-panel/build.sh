@@ -6,7 +6,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 out=${1:?out dir}
 sdk=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/opt/homebrew/share/android-commandlinetools}}
 bt=$(ls -d "$sdk"/build-tools/*/ | tail -1)
-jar=$(ls "$sdk"/platforms/*/android.jar | tail -1)
+jar=${ANDROID_JAR:-$(ls "$sdk"/platforms/*/android.jar | tail -1)}
 mkdir -p "$out"
 "$bt/aapt2" compile --dir "$here/res" -o "$out/res.zip"
 "$bt/aapt2" link -o "$out/unsigned.apk" -I "$jar" --manifest "$here/AndroidManifest.xml" "$out/res.zip"

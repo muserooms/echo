@@ -6,6 +6,11 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-28
+
+- The overlays are built against Android 11 (API 30), the platform the Echo Show runs, instead of
+  the newest platform on the build machine. `build.sh` takes `ANDROID_JAR` to choose one.
+
 ## [0.1.0] - 2026-12-28
 
 - `setup-kiosk.sh` sets up an Echo Show running LineageOS as a MuseRooms kiosk in one command: it
@@ -19,5 +24,6 @@ All notable changes to this repository are recorded here. The format follows
   `install-webview.sh`, `set-sdk-token.sh` and `set-sdk-token.ps1`, and the manual steps in
   [docs/manual.md](docs/manual.md).
 
-[Unreleased]: https://github.com/muserooms/echo/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/muserooms/echo/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/muserooms/echo/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/muserooms/echo/releases/tag/v0.1.0
