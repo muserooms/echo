@@ -6,6 +6,8 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-28
+
 - `setup-kiosk.ps1` sets up the kiosk from Windows, with the same checks as `setup-kiosk.sh`. It runs in
   the Windows PowerShell that comes with Windows. The documents show the commands for Windows too.
 - `setup-kiosk.sh` waits until adb has become root before it decides that Rooted debugging is off.
@@ -55,7 +57,8 @@ All notable changes to this repository are recorded here. The format follows
   `install-webview.sh`, `set-sdk-token.sh` and `set-sdk-token.ps1`, and the manual steps in
   [docs/manual.md](docs/manual.md).
 
-[Unreleased]: https://github.com/muserooms/echo/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/muserooms/echo/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/muserooms/echo/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/muserooms/echo/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/muserooms/echo/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/muserooms/echo/compare/v0.1.0...v0.1.1
