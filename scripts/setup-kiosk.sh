@@ -108,7 +108,9 @@ say "Installed."
 
 # --- 3. Device owner --------------------------------------------------------------------------
 step "Making MuseRooms the device owner"
-if run_adb shell dpm list-owners 2>/dev/null | grep -q "$PKG"; then
+# Android 11's dpm cannot list owners, so read the owner from the device policy service.
+if run_adb shell dumpsys device_policy 2>/dev/null | tr -d '\r' |
+    awk '/Device Owner:/ {o = 1; next} o && /User ID:/ {exit} o' | grep -q "package=$PKG\$"; then
     say "Already the device owner."
 else
     out=$(run_adb shell dpm set-device-owner "$OWNER" 2>&1 || true)
@@ -159,7 +161,7 @@ run_adb shell 'mount -o rw,remount / || exit 1
       chcon -R u:object_r:system_file:s0 $d || rc=1
     rm -f /data/local/tmp/$o.apk
   done
-  mount -o ro,remount /
+  mount -o ro,remount / 2>/dev/null   # often busy; the restart below makes it read-only again
   exit $rc' || die "Could not put the overlays in /system/product/overlay."
 say "Overlays: no edge bars, no Android volume panel, cover art for the phone's music."
 

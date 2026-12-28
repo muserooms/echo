@@ -6,9 +6,13 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-28
+
 - The README is now a guide from an unlocked device to a working kiosk: LineageOS, USB debugging,
   MuseRooms, pairing, updates and what to do when a step fails. Installing and updating LineageOS
   is in the new [docs/lineageos.md](docs/lineageos.md).
+- `setup-kiosk.sh` can run again on a device that is already a kiosk: it asked for the device owner
+  with a command Android 11 does not have, and stopped there.
 
 ## [0.1.1] - 2026-12-28
 
@@ -28,6 +32,7 @@ All notable changes to this repository are recorded here. The format follows
   `install-webview.sh`, `set-sdk-token.sh` and `set-sdk-token.ps1`, and the manual steps in
   [docs/manual.md](docs/manual.md).
 
-[Unreleased]: https://github.com/muserooms/echo/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/muserooms/echo/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/muserooms/echo/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/muserooms/echo/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/muserooms/echo/releases/tag/v0.1.0

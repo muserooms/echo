@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Atsushi Nakamura
+# From https://github.com/nuitsjp/echo-muse, under the MIT License (the same terms as LICENSE).
+#
 # Amazon Echo Show 5 (2nd Gen / cronos) top privacy / mic-mute button keylayout.
 # Install to /system/usr/keylayout/gpio-privacy-button.kl (mode 0644, root:root, u:object_r:system_file:s0).
 #

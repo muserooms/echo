@@ -1,4 +1,7 @@
-﻿param(
+﻿# Copyright (c) 2026 Atsushi Nakamura
+# From https://github.com/nuitsjp/echo-muse, under the MIT License (the same terms as LICENSE).
+
+param(
     # Leave it out to be asked with the input hidden, which keeps the token out of the history.
     [Parameter(Position = 0)]
     [string]$SdkToken,
