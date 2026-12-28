@@ -6,6 +6,8 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-28
+
 - Documents: how to go back from the kiosk to ordinary Android (the standard home app has to be turned
   on again), sending the SDK token from the computer, the pairing steps as the screen shows them, and
   what is not tested on the 2nd generation or does not run on Windows.
@@ -61,7 +63,8 @@ All notable changes to this repository are recorded here. The format follows
   `install-webview.sh`, `set-sdk-token.sh` and `set-sdk-token.ps1`, and the manual steps in
   [docs/manual.md](docs/manual.md).
 
-[Unreleased]: https://github.com/muserooms/echo/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/muserooms/echo/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/muserooms/echo/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/muserooms/echo/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/muserooms/echo/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/muserooms/echo/compare/v0.1.1...v0.1.2
