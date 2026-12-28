@@ -12,6 +12,10 @@ The app is in [muserooms/android](https://github.com/muserooms/android).
 - Scripts are POSIX `sh` and pass `shellcheck -s sh`. They stop at the first failure and say why,
   and never touch the device while a MuseRooms conversation is on.
 - `setup-kiosk.sh` must stay safe to run again: each step checks whether it is already done.
+- `setup-kiosk.sh` installs only what it has checked: overlay checksums stamped in by
+  `scripts/stamp-setup.sh`, HTTPS only, the MuseRooms release certificate, an Echo Show 5. Never
+  weaken a check to make a run pass. To try it before a release, stamp a copy into a temporary folder.
+  All checks of the device come before the first change; a new requirement goes there too.
 - `.github/workflows/release.yml` runs on a `vX.Y.Z` tag: it checks CHANGELOG.md has a
   `## [X.Y.Z]` section, builds the overlays and publishes them with `setup-kiosk.sh` and
   `SHA256SUMS`. To release: move Unreleased into a dated section, commit, then push a signed tag.

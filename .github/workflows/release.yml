@@ -8,13 +8,15 @@ on:
 
 permissions:
   contents: write
+  id-token: write      # for the build attestation
+  attestations: write
 
 jobs:
   release:
     name: Build the overlays and publish the release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Check the tag matches the changelog
         run: |
           v="${GITHUB_REF_NAME#v}"
@@ -33,13 +35,21 @@ jobs:
           export ANDROID_JAR="$ANDROID_HOME/platforms/android-30/android.jar"
           out="$RUNNER_TEMP/out"
           for o in nobars volume-panel bt-coverart; do sh "overlays/$o/build.sh" "$out"; done
-          cp scripts/setup-kiosk.sh "$out/"
+          # With the tag and the overlays' checksums written into it.
+          sh scripts/stamp-setup.sh "$GITHUB_REF_NAME" "$out"
+          cd "$out"
+          sha256sum MuseRoomsNoBars.apk MuseRoomsVolumePanel.apk MuseRoomsBtCoverArt.apk setup-kiosk.sh > SHA256SUMS
+      - name: Attest that this workflow built the files
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            ${{ runner.temp }}/out/*.apk
+            ${{ runner.temp }}/out/setup-kiosk.sh
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "$RUNNER_TEMP/out"
-          sha256sum MuseRoomsNoBars.apk MuseRoomsVolumePanel.apk MuseRoomsBtCoverArt.apk setup-kiosk.sh > SHA256SUMS
           gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" \
             setup-kiosk.sh MuseRoomsNoBars.apk MuseRoomsVolumePanel.apk MuseRoomsBtCoverArt.apk SHA256SUMS \
             --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"

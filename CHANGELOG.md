@@ -6,11 +6,29 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-28
+
+- `setup-kiosk.sh` downloads what it needs, so setting up is one line in a terminal.
+- `setup-kiosk.sh` checks everything before it starts (the model, LineageOS, USB and rooted debugging,
+  accounts, another managing app, free space, a conversation in progress), lists every problem at once,
+  and changes nothing unless all of them pass.
+- `setup-kiosk.sh` is stricter about what it installs. It downloads over HTTPS only, accepts only the
+  overlays it was released with (their checksums are written into it), and gives MuseRooms control of
+  the device only after checking that Android verified it as signed with the MuseRooms release
+  certificate.
+- `setup-kiosk.sh` asks at the end whether to turn "Rooted debugging" off, and checks that the Echo
+  Show came back after the restart.
+- Release files carry a GitHub build attestation: `gh attestation verify <file> -R muserooms/echo`.
+- The documents are rewritten for someone who has just bought an Echo Show: one path from LineageOS to
+  talking with Muse ([set it up](docs/setup.md)), then the kiosk as an extra
+  ([make it a kiosk](docs/kiosk.md)), and [updates](docs/update.md) and
+  [manual steps](docs/manual.md) for later.
+
 ## [0.1.2] - 2026-12-28
 
 - The README is now a guide from an unlocked device to a working kiosk: LineageOS, USB debugging,
   MuseRooms, pairing, updates and what to do when a step fails. Installing and updating LineageOS
-  is in the new [docs/lineageos.md](docs/lineageos.md).
+  is in a page of its own.
 - `setup-kiosk.sh` can run again on a device that is already a kiosk: it asked for the device owner
   with a command Android 11 does not have, and stopped there.
 
@@ -32,7 +50,8 @@ All notable changes to this repository are recorded here. The format follows
   `install-webview.sh`, `set-sdk-token.sh` and `set-sdk-token.ps1`, and the manual steps in
   [docs/manual.md](docs/manual.md).
 
-[Unreleased]: https://github.com/muserooms/echo/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/muserooms/echo/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/muserooms/echo/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/muserooms/echo/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/muserooms/echo/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/muserooms/echo/releases/tag/v0.1.0

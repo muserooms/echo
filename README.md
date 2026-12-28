@@ -2,124 +2,67 @@
 
 [日本語](docs/ja/README.md)
 
-The steps and scripts that turn an Echo Show 5 into a machine only for Muse, with [MuseRooms](https://github.com/muserooms/android). MuseRooms starts when the power comes on, and the screen always stays on MuseRooms (a kiosk).
+How to turn an Echo Show 5 into a smart display that talks with [Muse](https://muse.ai/), an AI. It uses an app called [MuseRooms](https://github.com/muserooms/android).
 
-Rooting (unlocking the bootloader) is not covered. This guide starts from an unlocked device and goes on through first use and updates.
-
-## Overview
-
-| | What you do | Where |
+| | | |
 | --- | --- | --- |
-| 1 | [Install LineageOS](#1-install-lineageos) | Computer and Echo Show |
-| 2 | [Turn on USB debugging](#2-turn-on-usb-debugging) | Echo Show |
-| 3 | [Install MuseRooms and make it a kiosk](#3-install-muserooms-and-make-it-a-kiosk) | Computer (one command) |
-| 4 | [Connect it to Muse](#4-connect-it-to-muse) | Echo Show and phone |
+| ![Standby screen](https://raw.githubusercontent.com/muserooms/android/main/docs/images/home.jpg) | ![Talking with Muse](https://raw.githubusercontent.com/muserooms/android/main/docs/images/call.jpg) | ![Music from your phone](https://raw.githubusercontent.com/muserooms/android/main/docs/images/music.jpg) |
+| Standby screen | Talking with Muse | Music from your phone |
 
-If LineageOS is already installed, start from step 2.
+## What MuseRooms gives you
 
-## What you need
+- Say "Hey Muse" or tap the screen to talk with Muse hands-free. The conversation shows as captions.
+- The standby screen shows the room of Muse's avatar and a clock. Muse can also make widgets for it, such as a news summary.
+- Play music from your phone on the Echo Show, and ask by voice for "next song" or "volume down".
+- An iPhone's incoming calls and notifications can show on the screen.
 
-- An unlocked Echo Show 5 that can start TWRP (the screen used to replace the OS): 1st generation (`checkers`) or 2nd generation (`cronos`).
-- A computer. The script runs in `sh`, so use macOS or Linux.
-- `adb` ([Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)) and `curl` on the computer.
-- A USB cable that carries data, and the Echo Show's power adapter.
-- A Muse account, and the Muse app on your phone.
+See the MuseRooms [user guide](https://github.com/muserooms/android/blob/main/docs/user-guide.md) for more.
 
-## 1. Install LineageOS
+## Before you start
 
-Follow "Install it for the first time" in [Install or update LineageOS](docs/lineageos.md). Then, on the Echo Show's screen:
+MuseRooms cannot be installed on an Echo Show as you buy it. You replace the OS inside, Amazon's, with **LineageOS**, which is based on Android.
 
-- Go through the first setup and connect to Wi-Fi.
-- Do not add a Google or other account. With an account on the device, step 3 cannot make it a kiosk.
+- **Which models work:** the Echo Show 5, 1st and 2nd generation. The model number on the bottom tells them apart.
 
-## 2. Turn on USB debugging
+  | Generation | Model number | Name used in these steps |
+  | --- | --- | --- |
+  | 1st (2019) | H23K37 | `checkers` |
+  | 2nd (2021) | C76N8S | `cronos` |
 
-This lets the computer set up the Echo Show.
+- **It must be unlocked (rooted).** This is what lets you replace the OS. How to do it is not covered here; see the XDA pages ([1st generation](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-show-5-1st-gen-2019-checkers.4762900/), [2nd generation](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-show-5-2nd-gen-2021-cronos.4772596/)). Other people publish them, and we cannot support what they describe.
+- **Do not connect it to Wi-Fi until it is unlocked.** An automatic update from Amazon can make unlocking impossible.
+- **Alexa will no longer work,** and the data on the device is erased.
+- **If something fails, the device may no longer start.** You do this at your own risk.
+- **You need a computer (macOS or Linux) and a USB cable,** and the Muse app on your phone.
 
-1. On the Echo Show, open Settings and choose "About tablet" at the bottom.
-2. Tap "Build number" at the bottom 7 times in a row. "You are now a developer!" appears.
-3. Go back to Settings and open System → Advanced → Developer options.
-4. Turn on "USB debugging". It may already be on.
-5. On the same screen, turn on "Rooted debugging".
-6. Connect the Echo Show to the computer by USB, and run this on the computer:
+## The steps
 
-   ```sh
-   adb devices
-   ```
+Go from top to bottom. [Set it up for the first time](docs/setup.md) explains steps 2 to 5 one by one.
 
-7. When the Echo Show asks "Allow USB debugging?", **check "Always allow from this computer"** and allow it. Once the device is a kiosk, this question may not appear on the screen.
-8. Run `adb devices` again. When `device` appears next to the number, you are ready.
+1. Unlock the Echo Show (see the links in [Before you start](#before-you-start)).
+2. [Install LineageOS](docs/setup.md#1-install-lineageos).
+3. [Turn on USB debugging](docs/setup.md#2-turn-on-usb-debugging).
+4. [Install MuseRooms](docs/setup.md#3-install-muserooms).
+5. [Connect it to Muse](docs/setup.md#4-connect-it-to-muse). **Now you can talk with Muse.**
 
-## 3. Install MuseRooms and make it a kiosk
+### Extra: make it a kiosk
 
-1. From the newest [release](https://github.com/muserooms/echo/releases/latest), download these five files into one folder:
-   - `setup-kiosk.sh`
-   - `MuseRoomsNoBars.apk`, `MuseRoomsVolumePanel.apk` and `MuseRoomsBtCoverArt.apk`
-   - `SHA256SUMS`
-2. In a terminal on the computer, go to that folder and run:
+Once you can talk with Muse, you can also make the Echo Show a machine only for Muse (a kiosk). MuseRooms works without this.
 
-   ```sh
-   sh setup-kiosk.sh
-   ```
+- The screen is always MuseRooms; Android's home screen and notifications do not appear.
+- New versions of MuseRooms install by themselves at night.
+- When family or guests touch it, they are less likely to change settings or reset it.
 
-The script also downloads and installs the newest MuseRooms. At the end it says "Done." and the Echo Show restarts.
+It takes one command on the computer. See [Make it a kiosk](docs/kiosk.md).
 
-If something fails, the script stops there and shows the reason after `ERROR:`. Fix it with [If something goes wrong](#if-something-goes-wrong), then run the same command again.
+## After you start using it
 
-## 4. Connect it to Muse
-
-After the restart, MuseRooms shows its setup on the screen.
-
-1. On a computer or phone, open [gadgets.muse.ai](https://gadgets.muse.ai/settings/sdk-tokens) and make an SDK token (`mgst_…`). Treat it like a password and do not show it to anyone.
-2. Enter the token on the Echo Show's screen.
-3. In the Muse app on your phone, open Settings > Devices > Developer mode and turn on "Allow community devices".
-4. Add a device in the Muse app, and choose the `MuseGadget…` shown on the Echo Show's screen.
-5. On the Echo Show, choose a passcode for opening the settings.
-
-When the idle screen appears, you are done. Say "Hey Muse" to try it. The MuseRooms [user guide](https://github.com/muserooms/android/blob/main/docs/user-guide.md) explains how to use it.
-
-## Updates
-
-| What to update | How |
+| What you want to do | Page |
 | --- | --- |
-| MuseRooms | A new version installs by itself (at 3:00 by default). To update right away, open "Update" in MuseRooms' settings and press "Check", then "Update". |
-| Kiosk setup | Download the new release of this repository and run `sh setup-kiosk.sh` again. Your pairing and settings stay. |
-| LineageOS | Follow "Update it" in [Install or update LineageOS](docs/lineageos.md), then run `sh setup-kiosk.sh` again. |
-
-## What the script changes
-
-Some of the settings use root access and some do not.
-
-**Without root access**
-
-| Setting | What changes |
-| --- | --- |
-| MuseRooms | Installs the app and lets it show over other apps. |
-| Device owner | MuseRooms becomes the app that manages the device. The screen stays on MuseRooms, and the status bar, notifications, lock screen and power menu do not appear. Android's settings can no longer reset the device, start safe mode, add users or allow unknown apps. |
-| Standard home app | Turned off, so MuseRooms comes straight back if it stops for a moment. |
-
-**With root access** (needs "Rooted debugging")
-
-| Setting | What changes |
-| --- | --- |
-| Top button | A short press on the microphone button rests the screen. |
-| Screen edges | No empty bars appear when you swipe from an edge. |
-| Volume | Only MuseRooms' own volume display appears when the volume changes. |
-| Cover art | The Echo Show can receive cover art for the music playing on your phone. |
-
-To do the steps one at a time, stop the kiosk or undo a setting, see [Manual steps](docs/manual.md).
-
-## If something goes wrong
-
-| Message or problem | What to do |
-| --- | --- |
-| `adb devices` shows nothing | Check that the USB cable carries data, and that "USB debugging" in step 2 is on. |
-| `adb devices` shows `unauthorized` | Allow USB debugging on the Echo Show's screen. If it does not ask, unplug the cable and plug it in again. |
-| `Connect exactly one device` | Leave only the Echo Show connected to the computer. |
-| `The device has an account` | On the Echo Show, remove every account in Settings → Accounts. |
-| `adb root failed` | Turn on "Rooted debugging" in step 2. |
-| `adb install failed` | A MuseRooms you built yourself cannot be replaced. Uninstall it first; its pairing and settings are lost. |
-| `A conversation may be on` | End the conversation with Muse, then run it again. |
+| Learn how to use it | [MuseRooms user guide](https://github.com/muserooms/android/blob/main/docs/user-guide.md) |
+| Move to a new version | [Update](docs/update.md) |
+| Make it a machine only for Muse | [Make it a kiosk](docs/kiosk.md) |
+| Stop the kiosk, or change one setting at a time | [Manual steps](docs/manual.md) |
 
 ## License
 

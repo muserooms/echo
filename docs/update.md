@@ -1,0 +1,50 @@
+# Update
+
+[日本語](ja/update.md)
+
+| What to update | How | What stays |
+| --- | --- | --- |
+| [MuseRooms](#muserooms) | By itself on a kiosk; otherwise from a computer | Everything |
+| [Kiosk setup](#kiosk-setup) (kiosk only) | One command | Everything |
+| [LineageOS](#lineageos) | Written with TWRP | Pairing and settings |
+
+## MuseRooms
+
+**Kiosk:** a new version installs by itself (at 3:00 by default). To update right away, open "Update" in MuseRooms' settings and press "Check", then "Update".
+
+**Not a kiosk:** the standby screen says there is a new version. Install the new APK over the old one with the same steps as [Install MuseRooms](setup.md#3-install-muserooms).
+
+## Kiosk setup
+
+Do this when this repository has a new [release](https://github.com/muserooms/echo/releases): follow the steps of [Make it a kiosk](kiosk.md#steps) again. Settings already in place are skipped.
+
+On a kiosk, open "Android settings" in MuseRooms' settings in place of Settings.
+
+## LineageOS
+
+How to move to a newer build of the same LineageOS 18.1. No data is erased, so MuseRooms' pairing and settings stay.
+
+1. Download and check the new file as in [Set it up for the first time](setup.md#download-the-file).
+2. Only if you made MuseRooms a system app, make it an ordinary app again first. Otherwise its pairing and settings may be lost. Run the script in a `git clone` of this repository.
+
+   ```sh
+   scripts/install-system-app.sh --revert
+   ```
+
+3. Connect the Echo Show to power and to the computer, and start TWRP with:
+
+   ```sh
+   adb reboot recovery
+   ```
+
+4. Choose Advanced → ADB Sideload and send the new file from the computer. **Do not run Format Data**: it erases your data.
+
+   ```sh
+   adb sideload <new file>.zip
+   ```
+
+5. Check that there is no error, and choose Reboot System.
+6. For a kiosk, when MuseRooms has started, run the [kiosk setup](#kiosk-setup) again on the computer. Rewriting the OS removes the settings for the screen edges, volume and cover art.
+7. If you used the system app or a newer WebView, install them again with the [manual steps](manual.md).
+
+Moving from LineageOS 18.1 to a different version may not keep your data with these steps. Follow the download page's instructions.
