@@ -1,0 +1,42 @@
+name: Release
+
+# A tag such as v0.1.0 builds the overlays and publishes them with setup-kiosk.sh and SHA256SUMS as
+# a GitHub Release, with the notes from that version's section of CHANGELOG.md.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build the overlays and publish the release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the tag matches the changelog
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" 'index($0, "## [" v "]") == 1 {f = 1; next} /^## \[/ {if (f) exit} f' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md" || { echo "CHANGELOG.md has no section for $v"; exit 1; }
+      - name: Build the overlays
+        run: |
+          # Static overlays in /system need a signature, not a particular key: a key made for this run.
+          mkdir -p ~/.android
+          test -f ~/.android/debug.keystore || keytool -genkeypair -keystore ~/.android/debug.keystore \
+            -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 \
+            -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          out="$RUNNER_TEMP/out"
+          for o in nobars volume-panel bt-coverart; do sh "overlays/$o/build.sh" "$out"; done
+          cp scripts/setup-kiosk.sh "$out/"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          sha256sum MuseRoomsNoBars.apk MuseRoomsVolumePanel.apk MuseRoomsBtCoverArt.apk setup-kiosk.sh > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" \
+            setup-kiosk.sh MuseRoomsNoBars.apk MuseRoomsVolumePanel.apk MuseRoomsBtCoverArt.apk SHA256SUMS \
+            --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"

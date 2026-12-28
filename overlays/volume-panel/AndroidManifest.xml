@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turns off Android's own volume panel, so a volume change from the phone (AVRCP) shows only
+     MuseRooms' volume display. The headphone safety warning stays. Installed under /system/product/overlay. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.muserooms.overlay.volumepanel">
+    <overlay android:targetPackage="com.android.systemui" android:isStatic="true" android:priority="900" />
+</manifest>

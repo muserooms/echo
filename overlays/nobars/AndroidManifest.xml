@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zero-height system bars for the MuseRooms kiosk: swiping from the top or bottom edge
+     no longer peeks an empty bar over the room. Installed under /system/product/overlay. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.muserooms.overlay.nobars">
+    <overlay android:targetPackage="android" android:isStatic="true" android:priority="900" />
+</manifest>

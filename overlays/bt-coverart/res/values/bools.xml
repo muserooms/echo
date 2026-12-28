@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AvrcpControllerService reads this to fetch cover art over BIP (Android 11). -->
+    <bool name="avrcp_controller_enable_cover_art">true</bool>
+</resources>
