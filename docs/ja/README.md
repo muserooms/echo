@@ -2,41 +2,124 @@
 
 [English](../../README.md)
 
-Echo Show 5を、[MuseRooms](https://github.com/muserooms/android)でMuse専用の機械にする設定を、1つのコマンドで行います。このリポジトリは端末側を受け持ちます。設定のスクリプト、そのスクリプトが入れるシステムのオーバーレイ、手で行うときの手順です。アプリ本体は[muserooms/android](https://github.com/muserooms/android)にあります。
+Echo Show 5を、[MuseRooms](https://github.com/muserooms/android)でMuse専用の機械にするための手順とスクリプトです。電源を入れるとMuseRoomsが立ち上がり、画面はいつもMuseRoomsのままになります（キオスク）。
 
-## 始める前に
+root化（ブートローダーのアンロック）については扱いません。アンロックが済んだところから、使い始めてアップデートするまでを説明します。
 
-- LineageOS（Android 11以降）を入れたEcho Show 5。第1世代（`checkers`）でも第2世代（`cronos`）でもかまいません。アンロックとLineageOSの入れ方は、このリポジトリでは扱いません。
-- 開発者向けオプションで、USBデバッグと「ルート権限でのデバッグ」をオンにします。
-- 端末にGoogleなどのアカウントを入れないでください（MuseRoomsがデバイスオーナーになるためです）。
-- `adb`（[Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)）と`curl`が使えるパソコン。
+## 全体の流れ
 
-## 設定する
+| | すること | 操作する場所 |
+| --- | --- | --- |
+| 1 | [LineageOSを入れる](#1-lineageosを入れる) | パソコンとEcho Show |
+| 2 | [USBデバッグをオンにする](#2-usbデバッグをオンにする) | Echo Show |
+| 3 | [MuseRoomsを入れてキオスクにする](#3-museroomsを入れてキオスクにする) | パソコン（コマンド1つ） |
+| 4 | [Museとつなぐ](#4-museとつなぐ) | Echo Showとスマホ |
 
-1. 最新の[リリース](https://github.com/muserooms/echo/releases)のファイルを、すべて同じフォルダにダウンロードします。`setup-kiosk.sh`、オーバーレイのAPKが3つ、`SHA256SUMS`です。
-2. Echo ShowをUSBでつなぎ、次のコマンドを実行します。
+LineageOSがもう入っているときは、2から始めてください。
+
+## 用意するもの
+
+- アンロックして、TWRP（OSを入れ替えるための画面）を起動できるEcho Show 5。第1世代（`checkers`）か第2世代（`cronos`）。
+- パソコン。スクリプトは`sh`で動くので、macOSかLinuxを使います。
+- パソコンで使う`adb`（[Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)）と`curl`。
+- データ通信ができるUSBケーブルと、Echo Showの電源アダプター。
+- Museのアカウントと、スマホのMuseアプリ。
+
+## 1. LineageOSを入れる
+
+[LineageOSを入れる・アップデートする](lineageos.md)の「はじめて入れる」を行います。終わったら、Echo Showの画面で次の2つを済ませてください。
+
+- 初期設定を進めて、Wi-Fiにつなぎます。
+- Googleなどのアカウントは追加しないでください。アカウントがあると、手順3でキオスクにできません。
+
+## 2. USBデバッグをオンにする
+
+パソコンからEcho Showを設定できるようにします。
+
+1. Echo Showで「設定」を開き、いちばん下の「タブレット情報」を選びます。
+2. いちばん下の「ビルド番号」を、7回続けてタップします。「開発者向けオプションが有効になりました」と出ます。
+3. 「設定」に戻り、「システム」→「詳細設定」→「開発者向けオプション」を開きます。
+4. 「USBデバッグ」をオンにします。最初からオンのこともあります。
+5. 同じ画面の「ルート状態でのデバッグ」（英語では「Rooted debugging」）をオンにします。
+6. Echo ShowをUSBでパソコンにつなぎ、パソコンで次のコマンドを実行します。
+
+   ```sh
+   adb devices
+   ```
+
+7. Echo Showに「USBデバッグを許可しますか？」と出たら、**「このパソコンからのUSBデバッグを常に許可する」にチェックを入れて**許可します。キオスクにしたあとは、この確認が画面に出ないことがあります。
+8. もう一度`adb devices`を実行します。番号の横に`device`と出れば、準備完了です。
+
+## 3. MuseRoomsを入れてキオスクにする
+
+1. 最新の[リリース](https://github.com/muserooms/echo/releases/latest)から、次の5つのファイルを同じフォルダにダウンロードします。
+   - `setup-kiosk.sh`
+   - `MuseRoomsNoBars.apk`、`MuseRoomsVolumePanel.apk`、`MuseRoomsBtCoverArt.apk`
+   - `SHA256SUMS`
+2. パソコンのターミナルでそのフォルダに移り、次のコマンドを実行します。
 
    ```sh
    sh setup-kiosk.sh
    ```
 
-スクリプトは、ファイルをすべて確かめます。続けて、最新のMuseRoomsをそのリリースからダウンロードし、リリースの`SHA256SUMS`と照らし合わせます。そのあと端末を設定して、再起動します。途中で失敗したら、その手順で止まって理由を表示します。もう一度実行してもかまいません。済んだ手順は飛ばします。手元にあるMuseRoomsのAPKを入れるときは、`sh setup-kiosk.sh muse-rooms-vX.Y.Z.apk`のように渡します。
+MuseRoomsの最新版も、スクリプトが自動でダウンロードして入れます。最後に「Done.」と出て、Echo Showが再起動します。
 
-Echo Showが起動すると、MuseRoomsのセットアップが出ます。SDKトークンを登録して、Museアプリとペアリングしてください（アプリの[インストール](https://github.com/muserooms/android/blob/main/docs/ja/install.md#セットアップとペアリング)を参照してください）。
+途中で失敗すると、そこで止まり、`ERROR:`に続けて理由を表示します。[うまくいかないとき](#うまくいかないとき)を見て直し、同じコマンドをもう一度実行してください。
 
-## 変わること
+## 4. Museとつなぐ
 
-| 手順 | すること |
+再起動すると、MuseRoomsのセットアップが画面に出ます。
+
+1. パソコンかスマホで[gadgets.muse.ai](https://gadgets.muse.ai/settings/sdk-tokens)を開き、SDKトークン（`mgst_…`）を作ります。トークンはパスワードと同じように扱い、ほかの人に見せないでください。
+2. Echo Showの画面で、トークンを入力します。
+3. スマホのMuseアプリで、設定 > デバイス > 開発者モードを開き、「コミュニティデバイスを許可」をオンにします。
+4. Museアプリでデバイスを追加し、Echo Showの画面に出ている`MuseGadget…`を選びます。
+5. Echo Showで、設定を開くときのパスコードを決めます。
+
+待機画面になったら完了です。「Hey Muse」と話しかけてみてください。使い方は、MuseRoomsの[使い方](https://github.com/muserooms/android/blob/main/docs/ja/user-guide.md)で説明しています。
+
+## アップデート
+
+| アップデートするもの | 方法 |
 | --- | --- |
-| MuseRooms | アプリを入れるか更新して、ほかのアプリの上に表示できるようにします。 |
-| デバイスオーナー | MuseRoomsをデバイスオーナーにします。画面はMuseRoomsに固定され、MuseRoomsがホームアプリになります。ステータスバー、通知、ロック画面、電源メニューは出ません。Androidの設定からは、初期化、セーフモード、ユーザーの追加、提供元不明のアプリの許可ができなくなります。ADBは使えるままです。 |
-| 標準のランチャー | 無効にします。MuseRoomsが一瞬止まっても、すぐに戻ります。 |
-| 上のボタン | 上のマイクのボタンを短く押すと、画面が休みます。 |
-| ふちの帯 | ふちからスワイプしても、空のステータスバーとナビゲーションバーが出ません。 |
-| 音量パネル | スマホから音量を変えたとき、MuseRoomsの音量の表示だけが出ます。 |
-| ジャケット写真 | スマホの音楽のジャケット写真を出せるようにします。 |
+| MuseRooms | 新しいバージョンが出ると、自動で入ります（最初の設定では3:00）。すぐに入れるときは、MuseRoomsの設定の「アップデート」で「確認」を押し、続けて「更新」を押します。 |
+| キオスクの設定 | このリポジトリの新しいリリースをダウンロードし、`sh setup-kiosk.sh`をもう一度実行します。ペアリングと設定は残ります。 |
+| LineageOS | [LineageOSを入れる・アップデートする](lineageos.md)の「アップデートする」を行います。終わったら、`sh setup-kiosk.sh`をもう一度実行します。 |
 
-元に戻すときや、手で設定するときは、[manual.md](manual.md)を参照してください。同じページに、必要なときだけ行う2つの手順もあります。MuseRoomsをシステムアプリとして入れる（「自動でつなぐ」に使います）手順と、WebViewを新しくする手順です。
+## スクリプトが変えること
+
+root権限を使わない設定と、使う設定があります。
+
+**root権限を使わない設定**
+
+| 設定 | 変わること |
+| --- | --- |
+| MuseRooms | アプリを入れて、ほかのアプリの上に表示できるようにします。 |
+| デバイスオーナー | MuseRoomsが端末を管理するアプリになります。画面はMuseRoomsに固定され、ステータスバー、通知、ロック画面、電源メニューは出ません。Androidの設定からの初期化、セーフモード、ユーザーの追加、提供元不明のアプリの許可もできなくなります。 |
+| 標準のホームアプリ | 無効にします。MuseRoomsが一瞬止まっても、すぐに戻ります。 |
+
+**root権限を使う設定**（「ルート状態でのデバッグ」が必要です）
+
+| 設定 | 変わること |
+| --- | --- |
+| 上のボタン | マイクのボタンを短く押すと、画面が休みます。 |
+| 画面のふち | ふちからスワイプしても、空の帯が出ません。 |
+| 音量 | 音量を変えたとき、MuseRoomsの音量だけが表示されます。 |
+| ジャケット写真 | スマホで再生している音楽の、ジャケット写真を受け取れるようにします。 |
+
+1つずつ設定するとき、キオスクをやめるとき、元に戻すときは、[手動での設定手順](manual.md)を参照してください。
+
+## うまくいかないとき
+
+| 表示や症状 | すること |
+| --- | --- |
+| `adb devices`に何も出ない | データ通信ができるUSBケーブルか確かめます。手順2の「USBデバッグ」がオンかも確かめます。 |
+| `adb devices`に`unauthorized`と出る | Echo Showの画面で、USBデバッグを許可します。確認が出ていなければ、ケーブルを挿し直します。 |
+| `Connect exactly one device` | パソコンにつなぐAndroidの端末を、Echo Showだけにします。 |
+| `The device has an account` | Echo Showの「設定」→「アカウント」で、アカウントをすべて削除します。 |
+| `adb root failed` | 手順2の「ルート状態でのデバッグ」をオンにします。 |
+| `adb install failed` | 自分でビルドしたMuseRoomsが入っていると、上書きできません。先にアンインストールします。ペアリングと設定は消えます。 |
+| `A conversation may be on` | Museとの会話を終えてから、もう一度実行します。 |
 
 ## ライセンス
 

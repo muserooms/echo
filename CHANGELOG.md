@@ -6,6 +6,10 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+- The README is now a guide from an unlocked device to a working kiosk: LineageOS, USB debugging,
+  MuseRooms, pairing, updates and what to do when a step fails. Installing and updating LineageOS
+  is in the new [docs/lineageos.md](docs/lineageos.md).
+
 ## [0.1.1] - 2026-12-28
 
 - The overlays are built against Android 11 (API 30), the platform the Echo Show runs, instead of
