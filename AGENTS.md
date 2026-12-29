@@ -28,3 +28,9 @@ The app is in [muserooms/android](https://github.com/muserooms/android).
 - `.github/workflows/release.yml` runs on a `vX.Y.Z` tag: it checks CHANGELOG.md has a
   `## [X.Y.Z]` section, builds the overlays and `callaudio` and publishes them with the
   setup scripts and `SHA256SUMS`. To release: move Unreleased into a dated section, commit, then push a signed tag.
+- The version says what kind of change it is (Semantic Versioning): **major** for a change that makes owners set
+  the device up again or drops a supported one; **minor** for a new thing the scripts set up, or a new option;
+  **patch** for fixes that add nothing new. The biggest change decides. Before 1.0.0, a minor covers what would
+  be a major.
+- The owner decides the number. Before a release, propose major, minor or patch with the reason in one line, and ask. Never tag
+  a number the owner did not confirm.
