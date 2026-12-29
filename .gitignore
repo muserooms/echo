@@ -1,2 +1,6 @@
 .DS_Store
 /out/
+
+# Voice recordings and wake words trained from them are private.
+*.mrwake
+/voice-samples/

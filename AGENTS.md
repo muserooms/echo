@@ -8,6 +8,9 @@ The app is in [muserooms/android](https://github.com/muserooms/android).
 - Code, comments and commit messages are in English. The documents are in English (`README.md`,
   `docs/`) and Japanese (`docs/ja/`); change both in the same commit. The Japanese is plain
   です・ます, with no space between Japanese and English words.
+- The documents always match the latest code and scripts, and each other in every language: the same sections, steps and facts. A change
+  updates every document that describes it, in all its languages, in the same commit. Before committing, search for the old wording
+  (`grep -rn`) and fix every hit; fix a page that no longer matches even if your change did not cause it.
 - The app's name is MuseRooms, one word.
 - Scripts are POSIX `sh` and pass `shellcheck -s sh`. They stop at the first failure and say why,
   and never touch the device while a MuseRooms conversation is on.
