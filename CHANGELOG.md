@@ -6,12 +6,15 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-29
+
 - `setup-calls.sh` and `setup-calls.ps1` let an Echo Show 5 (1st generation) take the iPhone's calls, on top of the
   kiosk: answering, calling, and talking through its microphone and speaker. They turn on Android's hands-free and
   contacts parts, make MuseRooms a system app, add `callaudio`, which carries the sound of a call, and change 7 bytes
   in the Bluetooth driver and library of the device, only when those are exactly the ones of LineageOS 18.1 v0.9 for
   `checkers`. `--undo` (`-Undo`) puts everything back. See `docs/calls.md`.
 - The source of `callaudio` and of the three overlays for calls.
+- `setup-kiosk.sh` no longer shows a line for every file it copies.
 
 ## [0.1.5] - 2026-12-28
 
@@ -70,7 +73,8 @@ All notable changes to this repository are recorded here. The format follows
   `install-webview.sh`, `set-sdk-token.sh` and `set-sdk-token.ps1`, and the manual steps in
   [docs/manual.md](docs/manual.md).
 
-[Unreleased]: https://github.com/muserooms/echo/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/muserooms/echo/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/muserooms/echo/compare/v0.1.5...v0.2.0
 [0.1.5]: https://github.com/muserooms/echo/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/muserooms/echo/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/muserooms/echo/compare/v0.1.2...v0.1.3

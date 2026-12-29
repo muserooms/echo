@@ -268,7 +268,7 @@ say "Top button: rests the screen."
 
 # The three static overlays in /system/product/overlay, replacing the ones of older versions.
 for o in $OVERLAYS; do
-    run_adb push "$o.apk" /data/local/tmp/ >/dev/null || die "Could not copy $o.apk to the device."
+    said=$(run_adb push "$o.apk" /data/local/tmp/ 2>&1) || die "Could not copy $o.apk to the device: $said"
 done
 run_adb shell 'mount -o rw,remount / || exit 1
   rc=0

@@ -127,7 +127,7 @@ done
 ok "The files are those of release $RELEASE"
 # Only into the folder for temporary files, which is emptied again.
 run_adb shell "rm -rf $TMP && mkdir -p $TMP" || die "Could not copy to the device."
-for f in $FILES; do run_adb push "$f" "$TMP/$f" >/dev/null || die "Could not copy $f to the device."; done
+for f in $FILES; do said=$(run_adb push "$f" "$TMP/$f" 2>&1) || die "Could not copy $f to the device: $said"; done
 if [ -n "$undo" ]; then on_device check-undo || problems=1; else on_device check || problems=1; fi
 [ "$problems" = 0 ] || die "See NG above. Nothing was changed: fix it and run this again."
 
