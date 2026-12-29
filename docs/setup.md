@@ -2,7 +2,7 @@
 
 [日本語](ja/setup.md)
 
-From installing LineageOS on an unlocked Echo Show 5 to talking with Muse through MuseRooms. Rooting (unlocking the bootloader) is not covered.
+From installing LineageOS on an unlocked Echo Show 5 to talking with Muse through MuseRooms. Unlocking the bootloader is not covered.
 
 ## Overview
 

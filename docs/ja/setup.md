@@ -2,7 +2,7 @@
 
 [English](../setup.md)
 
-アンロック済みのEcho Show 5にLineageOSを入れ、MuseRoomsでMuseと話せるようになるまでの手順です。root化（ブートローダーのアンロック）については扱いません。
+アンロック済みのEcho Show 5にLineageOSを入れ、MuseRoomsでMuseと話せるようになるまでの手順です。アンロック（ブートローダーのロック解除）のやり方は扱いません。
 
 ## 全体の流れ
 

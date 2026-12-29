@@ -29,7 +29,7 @@ Echo Show 5を、AIの[Muse](https://muse.ai/)と話せるスマートディス�
   | 第1世代（2019年） | H23K37 | `checkers` |
   | 第2世代（2021年） | C76N8S | `cronos` |
 
-- **アンロック（root化）が必要です。** OSを入れ替えられるようにする作業です。やり方は、ここでは扱いません。XDAのページ（英語、[第1世代](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-show-5-1st-gen-2019-checkers.4762900/)、[第2世代](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-show-5-2nd-gen-2021-cronos.4772596/)）を参照してください。このリポジトリとは別の人たちが公開しているもので、内容についてのサポートはできません。
+- **アンロック（ブートローダーのロック解除）が必要です。** OSを入れ替えられるようにする作業です。やり方は、ここでは扱いません。XDAのページ（英語、[第1世代](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-show-5-1st-gen-2019-checkers.4762900/)、[第2世代](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-show-5-2nd-gen-2021-cronos.4772596/)）を参照してください。このリポジトリとは別の人たちが公開しているもので、内容についてのサポートはできません。
 - **アンロックが済むまで、Wi-Fiにつながないでください。** Amazonの自動アップデートが入ると、アンロックできなくなることがあります。
 - **Alexaは使えなくなります。** 中のデータも消えます。
 - **失敗すると、起動しなくなることがあります。** 自分の責任で行ってください。

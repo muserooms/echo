@@ -4,7 +4,7 @@
 
 `setup-kiosk.sh` (on Windows, `setup-kiosk.ps1`) does the steps on this page for you. Use this page to do one by hand, to check one, or to undo it. Each starts from an Echo Show running LineageOS with MuseRooms installed, connected over USB with USB debugging on. The overlay APKs are in each [release](https://github.com/muserooms/echo/releases); to build one yourself, run `overlays/<name>/build.sh <out-dir>` (needs the Android SDK build-tools and a platform).
 
-The commands are for Terminal on Mac and Linux. Run the scripts in `scripts/` in a `git clone` of this repository. On Windows, the commands of "The system side" and `scripts/` do not work as they are (they need something like WSL).
+The commands are for Terminal on Mac and Linux. Run the scripts in `scripts/` in a `git clone` of this repository. On Windows, the commands of "The system side" and the shell scripts in `scripts/` do not work as they are (they need something like WSL).
 
 ## Make MuseRooms the device owner
 
@@ -97,7 +97,7 @@ To undo it, delete the overlay folder, set `navigation_bar_hint` back to 1, and 
 
 ### The Android volume panel
 
-When you change the volume on the device, the Echo Show's volume changes too, and MuseRooms shows its volume display on the screen. At this point, Bluetooth on LineageOS 18.1 also shows Android's volume panel, so the two overlap. To stop Android's volume panel from showing, install the overlay (`overlays/volume-panel/`) that sets the SystemUI setting `enable_volume_ui` to false. The headphone volume warning still shows.
+When you change the volume on the phone, the Echo Show's volume changes too, and MuseRooms shows its volume display on the screen. At this point, Bluetooth on LineageOS 18.1 also shows Android's volume panel, so the two overlap. To stop Android's volume panel from showing, install the overlay (`overlays/volume-panel/`) that sets the SystemUI resource `enable_volume_ui` to false. The headphone volume warning still shows.
 
 ```sh
 adb root
@@ -121,7 +121,7 @@ To undo it, delete the folder `/system/product/overlay/MuseRoomsVolumePanel` and
 
 ### Cover art
 
-By default, Bluetooth on LineageOS 18.1 does not receive cover art (AVRCP cover art). To receive it, install the overlay (`overlays/bt-coverart/`) that sets the Bluetooth app's setting `avrcp_controller_enable_cover_art` to true. Whether cover art actually arrives also depends on whether the device sends it.
+By default, Bluetooth on LineageOS 18.1 does not receive cover art (AVRCP cover art). To receive it, install the overlay (`overlays/bt-coverart/`) that sets the Bluetooth app's resource `avrcp_controller_enable_cover_art` to true. Whether cover art actually arrives also depends on whether the phone sends it.
 
 ```sh
 adb root
@@ -141,7 +141,7 @@ The `rm -rf` line removes the same overlay under its old name (`EchoMuseBtCoverA
 
 After the restart, if `adb shell dumpsys bluetooth_manager | grep "Cover Artwork"` returns `True`, the overlay is working. To undo it, delete the folder `/system/product/overlay/MuseRoomsBtCoverArt` and restart the device.
 
-If cover art still does not show and the log says `Failed to find provider info for com.android.bluetooth.avrcpcontroller.AvrcpCoverArtProvider`, the component that passes the pictures is still disabled. Enable it with the commands below. This setting stays after a restart. Running it restarts the Bluetooth app, so connected devices disconnect once.
+If cover art still does not show and the log says `Failed to find provider info for com.android.bluetooth.avrcpcontroller.AvrcpCoverArtProvider`, the content provider that passes the cover art is still disabled. Enable it with the commands below. This setting stays after a restart. Running it restarts the Bluetooth app, so connected devices disconnect once.
 
 ```sh
 adb root
@@ -163,7 +163,7 @@ The script adds three files to `/system` and restarts the Echo Show:
 - `/system/etc/permissions/privapp-permissions-muserooms.xml`: grants `BLUETOOTH_PRIVILEGED`, the permission for asking other machines to connect.
 - `/system/etc/sysconfig/muserooms-hiddenapi.xml`: lets MuseRooms, and only MuseRooms, use the Bluetooth methods that Android 11 keeps out of the public SDK.
 
-This build of LineageOS does not start if a system app asks for a privileged permission that is not listed. The script stops before changing anything if the APK asks for any privileged permission other than `BLUETOOTH_PRIVILEGED`. It also stops while a call is in progress.
+This build of LineageOS does not start if a system app asks for a privileged permission that is not on the allowlist. The script stops before changing anything if the APK asks for any privileged permission other than `BLUETOOTH_PRIVILEGED`. It also stops while a conversation with Muse is in progress.
 
 After the restart, if `adb shell dumpsys package io.github.muserooms | grep "BLUETOOTH_PRIVILEGED: granted=true"` prints a line, it worked. Updates from the app's own update check install as before.
 
@@ -173,7 +173,7 @@ To make it an ordinary app again, run `scripts/install-system-app.sh --revert`. 
 
 ## Optional: a newer WebView
 
-To use a newer WebView, get Google's Android System WebView APK (armeabi-v7a, for Android 10 or later) and run `scripts/install-webview.sh <APK>`. The script installs it only when the APK's signing certificate matches a certificate that the device's OS trusts as Google WebView. The script reads the trusted certificates from the device each time. An APK that does not match is not used as WebView by the OS, and it may also have been tampered with. This device has no Play Store, so updates do not arrive by themselves. When a new version comes out, install it again with the same steps. To go back, run `scripts/install-webview.sh --revert`.
+To use a newer WebView, get Google's Android System WebView APK (armeabi-v7a, for Android 10 or later) and run `scripts/install-webview.sh <APK>`. The script installs it only when the APK's signing certificate matches a certificate that the device's OS trusts as Google WebView. The script reads the trusted certificates from the device each time. It checks this with the Android SDK build-tools (`apksigner`, `aapt2`). During a conversation with Muse, it stops without changing anything. An APK that does not match is not used as WebView by the OS, and it may also have been tampered with. This device has no Play Store, so updates do not arrive by themselves. When a new version comes out, install it again with the same steps. To go back, run `scripts/install-webview.sh --revert`.
 
 ## Pause or stop the kiosk
 
@@ -199,6 +199,6 @@ adb shell pm enable com.android.launcher3
 adb reboot
 ```
 
-`OK: device owner removed` means MuseRooms is no longer the device owner. The second line brings back the standard home app. The settings for the top button, edge bars, volume panel and cover art stay; to undo them too, see "To undo" in each section.
+`OK: device owner removed` means MuseRooms is no longer the device owner. The second line brings back the standard launcher. The settings for the top button, edge bars, volume panel and cover art stay; to undo them too, see "To undo" in each section.
 
 Do this before you uninstall MuseRooms as well: a device owner app cannot be uninstalled.

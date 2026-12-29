@@ -4,7 +4,7 @@
 
 このページの手順は、`setup-kiosk.sh`（Windowsは`setup-kiosk.ps1`）がまとめて行います。1つだけ手動で行うとき、確かめるとき、元に戻すときに使ってください。どの手順も、LineageOSとMuseRoomsを入れたEcho Showを、USBデバッグをオンにしてUSBでつないだ状態から始めます。オーバーレイのAPKは、各[リリース](https://github.com/muserooms/echo/releases)にあります。自分で作るときは、`overlays/<名前>/build.sh <出力先>`を実行します（Android SDKのbuild-toolsとプラットフォームが必要です）。
 
-コマンドは、MacとLinuxのターミナル用です。`scripts/`のスクリプトは、このリポジトリを`git clone`したフォルダで実行します。Windowsでは、「システム側の設定」と`scripts/`のコマンドはそのままでは動きません（WSLなどが必要です）。
+コマンドは、MacとLinuxのターミナル用です。`scripts/`のスクリプトは、このリポジトリを`git clone`したフォルダで実行します。Windowsでは、「システム側の設定」のコマンドと`scripts/`のシェルスクリプトはそのままでは動きません（WSLなどが必要です）。
 
 ## MuseRoomsをデバイスオーナーにする
 
@@ -38,9 +38,9 @@ adb shell pm disable-user --user 0 com.android.launcher3
 
 ## システム側の設定
 
-ここからは、端末のシステムの領域を書き換えます。開発者向けオプションで「ルート状態でのデバッグ」をオンにして、`adb root`が使えるようにします。端末をセットアップし直したときは、もう一度行ってください。
+ここからは、端末のシステム領域を書き換えます。開発者向けオプションで「ルート状態でのデバッグ」をオンにして、`adb root`が使えるようにします。端末をセットアップし直したときは、もう一度行ってください。
 
-途中で`Device or resource busy`と出ることがあります。最後の、書き込みを禁止に戻す行だけの失敗なので、再起動すれば元に戻ります。
+途中で`Device or resource busy`と出ることがあります。最後の、読み取り専用に戻す行だけの失敗なので、再起動すれば元に戻ります。
 
 ### 上のボタンで画面を休ませる
 
@@ -97,7 +97,7 @@ adb reboot
 
 ### Androidの音量パネル
 
-端末の側で音量を変えると、Echo Showの音量も変わり、画面にMuseRoomsの音量の表示が出ます。LineageOS 18.1のBluetoothは、このときAndroidの音量パネルも出すので、そのままでは2つが重なります。Androidの音量パネルを出さないようにするには、SystemUIの設定`enable_volume_ui`をfalseにするオーバーレイ（`overlays/volume-panel/`）を入れます。ヘッドホンの音量の警告は、そのまま出ます。
+スマホの側で音量を変えると、Echo Showの音量も変わり、画面にMuseRoomsの音量の表示が出ます。LineageOS 18.1のBluetoothは、このときAndroidの音量パネルも出すので、そのままでは2つが重なります。Androidの音量パネルを出さないようにするには、SystemUIのリソース`enable_volume_ui`をfalseにするオーバーレイ（`overlays/volume-panel/`）を入れます。ヘッドホンの音量の警告は、そのまま出ます。
 
 ```sh
 adb root
@@ -121,7 +121,7 @@ adb reboot
 
 ### ジャケット写真
 
-LineageOS 18.1のBluetoothは、初期設定ではジャケット写真（AVRCPのカバーアート）を受け取りません。受け取るには、Bluetoothのアプリの設定`avrcp_controller_enable_cover_art`をtrueにするオーバーレイ（`overlays/bt-coverart/`）を入れます。ジャケット写真が実際に届くかは、端末がカバーアートを送るかどうかにもよります。
+LineageOS 18.1のBluetoothは、初期設定ではジャケット写真（AVRCPのカバーアート）を受け取りません。受け取るには、Bluetoothアプリのリソース`avrcp_controller_enable_cover_art`をtrueにするオーバーレイ（`overlays/bt-coverart/`）を入れます。ジャケット写真が実際に届くかは、スマホがカバーアートを送るかどうかにもよります。
 
 ```sh
 adb root
@@ -141,7 +141,7 @@ adb reboot
 
 再起動のあと、`adb shell dumpsys bluetooth_manager | grep "Cover Artwork"`が`True`を返せば有効になっています。元に戻すときは、`/system/product/overlay/MuseRoomsBtCoverArt`のフォルダを削除して再起動してください。
 
-それでもジャケット写真が出ず、ログに`Failed to find provider info for com.android.bluetooth.avrcpcontroller.AvrcpCoverArtProvider`と出るときは、写真を渡す部品が無効のままです。次のコマンドで有効にします。この設定は再起動しても残ります。実行するとBluetoothのアプリが起動し直すので、接続している端末は一度切れます。
+それでもジャケット写真が出ず、ログに`Failed to find provider info for com.android.bluetooth.avrcpcontroller.AvrcpCoverArtProvider`と出るときは、カバーアートを渡すコンテンツプロバイダーが無効のままです。次のコマンドで有効にします。この設定は再起動しても残ります。実行するとBluetoothアプリが再起動するので、Bluetoothの接続は一度切れます。
 
 ```sh
 adb root
@@ -161,19 +161,19 @@ scripts/install-system-app.sh muse-rooms-vX.Y.Z.apk
 
 - `/system/priv-app/MuseRooms/MuseRooms.apk`：アプリ本体です。
 - `/system/etc/permissions/privapp-permissions-muserooms.xml`：ほかの機器へ接続を求めるための権限`BLUETOOTH_PRIVILEGED`を許可します。
-- `/system/etc/sysconfig/muserooms-hiddenapi.xml`：Android 11が公開していないBluetoothのメソッドを、MuseRoomsにだけ使えるようにします。
+- `/system/etc/sysconfig/muserooms-hiddenapi.xml`：Android 11の公開SDKに含まれないBluetoothのメソッド（非SDKインターフェース）を、MuseRoomsにだけ使えるようにします。
 
-このLineageOSは、システムアプリが一覧にない特権の権限を求めると起動しません。そのため、APKが`BLUETOOTH_PRIVILEGED`のほかに特権の権限を求めていたら、スクリプトは何も変えずに止まります。通話中のときも止まります。
+このLineageOSは、システムアプリが許可リストにない特権権限を求めると起動しません。そのため、APKが`BLUETOOTH_PRIVILEGED`のほかに特権権限を求めていたら、スクリプトは何も変えずに止まります。Museとの会話中も止まります。
 
 再起動のあと、`adb shell dumpsys package io.github.muserooms | grep "BLUETOOTH_PRIVILEGED: granted=true"`で1行が表示されれば、入っています。アプリの更新の確認からのアップデートは、これまでどおり入ります。
 
-普通のアプリに戻すには、`scripts/install-system-app.sh --revert`を実行します。先に同じAPKを普通のアプリとして入れてから、3つのファイルを消して再起動するので、設定は残ります。
+通常のアプリに戻すには、`scripts/install-system-app.sh --revert`を実行します。先に同じAPKを通常のアプリとして入れてから、3つのファイルを消して再起動するので、設定は残ります。
 
 `install-system-app.sh`は、APKを確かめるのにAndroid SDKのbuild-tools（`apksigner`、`aapt2`）を使います。
 
 ## 必要なときだけ：WebViewを新しくする
 
-新しいWebViewにするには、Google製のAndroid System WebViewのAPK（armeabi-v7a、Android 10以降に対応したもの）を用意して、`scripts/install-webview.sh <APK>`を実行します。スクリプトは、APKの署名の証明書が、端末のOSがGoogle WebViewとして信頼している証明書と一致するときだけ入れます。信頼している証明書は、そのつど端末から読みます。一致しないAPKは、OSがWebViewとして使わないうえ、改ざんされているおそれもあります。この端末にはPlayストアがないので、更新は自動では届きません。新しいバージョンが出たら、同じ手順で入れ直してください。元に戻すときは`scripts/install-webview.sh --revert`を実行します。
+新しいWebViewにするには、Google製のAndroid System WebViewのAPK（armeabi-v7a、Android 10以降に対応したもの）を用意して、`scripts/install-webview.sh <APK>`を実行します。スクリプトは、APKの署名の証明書が、端末のOSがGoogle WebViewとして信頼している証明書と一致するときだけ入れます。信頼している証明書は、そのつど端末から読みます。確かめるのに、Android SDKのbuild-tools（`apksigner`、`aapt2`）を使います。Museとの会話中は、何も変えずに止まります。一致しないAPKは、OSがWebViewとして使わないうえ、改ざんされているおそれもあります。この端末にはPlayストアがないので、更新は自動では届きません。新しいバージョンが出たら、同じ手順で入れ直してください。元に戻すときは`scripts/install-webview.sh --revert`を実行します。
 
 ## キオスクを止める、やめる
 
@@ -199,6 +199,6 @@ adb shell pm enable com.android.launcher3
 adb reboot
 ```
 
-`OK: device owner removed`と出れば、デバイスオーナーから外れています。2行目は、無効にしていた標準のホームアプリを戻します。上のボタン、ふちの帯、音量パネル、ジャケット写真の設定は残ります。これも戻すときは、それぞれの節の「元に戻すとき」を参照してください。
+`OK: device owner removed`と出れば、デバイスオーナーから外れています。2行目は、無効にしていた標準のランチャーを戻します。上のボタン、ふちの帯、音量パネル、ジャケット写真の設定は残ります。これも戻すときは、それぞれの節の「元に戻すとき」を参照してください。
 
 MuseRoomsをアンインストールするときも、先にこの手順を行います。デバイスオーナーのアプリは、アンインストールできません。
