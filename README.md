@@ -55,6 +55,12 @@ Once you can talk with Muse, you can also make the Echo Show a machine only for 
 
 It takes one command on the computer. See [Make it a kiosk](docs/kiosk.md).
 
+### Extra: take the iPhone's calls (1st generation only)
+
+After making it a kiosk, you can also answer your iPhone's calls on the Echo Show and talk there. You can call people too, record a call and ask Muse to summarise it.
+
+This changes parts of Android's Bluetooth, and it can be put back. See [Take the iPhone's calls on the Echo Show](docs/calls.md).
+
 ## After you start using it
 
 | What you want to do | Page |
@@ -62,6 +68,7 @@ It takes one command on the computer. See [Make it a kiosk](docs/kiosk.md).
 | Learn how to use it | [MuseRooms user guide](https://github.com/muserooms/android/blob/main/docs/user-guide.md) |
 | Move to a new version | [Update](docs/update.md) |
 | Make it a machine only for Muse | [Make it a kiosk](docs/kiosk.md) |
+| Take the iPhone's calls | [Take the iPhone's calls on the Echo Show](docs/calls.md) |
 | Stop the kiosk, or change one setting at a time | [Manual steps](docs/manual.md) |
 
 ## License

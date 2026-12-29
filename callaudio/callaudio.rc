@@ -1,0 +1,8 @@
+# Carries the sound of phone calls between the Bluetooth chip and MuseRooms.
+service callaudio /system/bin/callaudio
+    class main
+    user system
+    group audio
+    priority -19
+    socket callaudio seqpacket 0666 system system
+    seclabel u:r:su:s0

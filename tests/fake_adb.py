@@ -1,5 +1,6 @@
-"""A pretend adb with a pretend Echo Show, for test_setup.py. FAKE names what is wrong with it."""
+"""A pretend adb with a pretend Echo Show, for test_setup.py and test_calls.py. FAKE names what is wrong with it."""
 import os
+import re
 import sys
 
 DIR = os.environ["FAKE_DIR"]
@@ -18,13 +19,18 @@ def put(name):
 
 def shell(cmd):
     props = {
-        "ro.product.device": "oriole" if FAKE == "other-model" else "checkers",
+        "ro.product.device": {"other-model": "oriole", "cronos": "cronos"}.get(FAKE, "checkers"),
         "ro.lineage.version": "" if FAKE == "many" else "18.1-test",
         "ro.build.version.sdk": "28" if FAKE == "many" else "30",
         "sys.boot_completed": "1",
     }
     owned = has("owner") or FAKE == "again"
-    installed = has("installed") or FAKE in ("again", "in-call", "own-build")
+    # What calls-device.sh says for setup-calls: only whether the step works.
+    step = re.search(r"calls-device\.sh ([a-z-]+);", cmd)
+    if step:
+        bad = FAKE == step[1] + "-fails"
+        return "  %s said by %s\nexit=%d" % ("NG" if bad else "OK", step[1], bad)
+    installed = has("installed") or FAKE in ("new", "undo", "status-fails") and has("root") or FAKE in ("again", "in-call", "own-build")
     if cmd.startswith("getprop "):
         return props[cmd.split()[1]]
     if cmd == "id -u":

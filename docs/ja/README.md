@@ -55,6 +55,12 @@ Museと話せるようになったら、Echo ShowをMuse専用の機械（キオ
 
 パソコンで1行のコマンドを実行するだけです。[キオスクにする](kiosk.md)を参照してください。
 
+### プラスアルファ：iPhoneの電話を受ける（第1世代だけ）
+
+キオスクにしたあとは、iPhoneにかかってきた電話に、Echo Showで出て話すこともできます。電話をかけたり、通話を録音してMuseに要約を頼んだりもできます。
+
+AndroidのBluetoothの一部を書き換えます。元にも戻せます。[iPhoneの電話をEcho Showで受ける](calls.md)を参照してください。
+
 ## 使い始めたあと
 
 | したいこと | ページ |
@@ -62,6 +68,7 @@ Museと話せるようになったら、Echo ShowをMuse専用の機械（キオ
 | 使い方を知る | [MuseRoomsの使い方](https://github.com/muserooms/android/blob/main/docs/ja/user-guide.md) |
 | 新しいバージョンにする | [アップデートする](update.md) |
 | Muse専用の機械にする | [キオスクにする](kiosk.md) |
+| iPhoneの電話を受ける | [iPhoneの電話をEcho Showで受ける](calls.md) |
 | キオスクをやめる、設定を1つずつ変える | [手動での設定手順](manual.md) |
 
 ## ライセンス

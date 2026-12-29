@@ -1,6 +1,6 @@
 name: Test
 
-# Runs both setup scripts against a pretend Echo Show, on the systems people run them on.
+# Runs the setup scripts against a pretend Echo Show, on the systems people run them on.
 on:
   push:
     branches: [main]
@@ -26,6 +26,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Check the shell scripts
         if: matrix.os == 'ubuntu-latest'
-        run: shellcheck -S warning -s sh scripts/*.sh
-      - name: Test the setup script
+        run: shellcheck -S warning -s sh scripts/*.sh overlays/*/build.sh callaudio/build.sh
+      - name: Test the kiosk setup
         run: python3 tests/test_setup.py ${{ matrix.shell }}
+      - name: Test the call setup
+        run: python3 tests/test_calls.py ${{ matrix.shell }}
+      - name: Test the call setup's part on the device, and build callaudio
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python3 tests/test_calls_device.py
+          ANDROID_NDK_HOME="${ANDROID_NDK_HOME:-$ANDROID_NDK_LATEST_HOME}" sh callaudio/build.sh "$RUNNER_TEMP/out"

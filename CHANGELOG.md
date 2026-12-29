@@ -6,6 +6,13 @@ All notable changes to this repository are recorded here. The format follows
 
 ## [Unreleased]
 
+- `setup-calls.sh` and `setup-calls.ps1` let an Echo Show 5 (1st generation) take the iPhone's calls, on top of the
+  kiosk: answering, calling, and talking through its microphone and speaker. They turn on Android's hands-free and
+  contacts parts, make MuseRooms a system app, add `callaudio`, which carries the sound of a call, and change 7 bytes
+  in the Bluetooth driver and library of the device, only when those are exactly the ones of LineageOS 18.1 v0.9 for
+  `checkers`. `--undo` (`-Undo`) puts everything back. See `docs/calls.md`.
+- The source of `callaudio` and of the three overlays for calls.
+
 ## [0.1.5] - 2026-12-28
 
 - Documents: how to go back from the kiosk to ordinary Android (the standard home app has to be turned

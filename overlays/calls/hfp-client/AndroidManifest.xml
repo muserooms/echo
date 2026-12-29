@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lets the Echo Show be the hands-free device of a phone, so that calls can be taken on it.
+     Installed under /system/product/overlay by setup-calls. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.muserooms.overlay.hfpclient">
+    <overlay android:targetPackage="com.android.bluetooth" android:isStatic="true" android:priority="900" />
+</manifest>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Says that this device handles calls. Without it Android's Bluetooth stops at every call.
+     Installed under /system/product/overlay by setup-calls. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.muserooms.overlay.voicecapable">
+    <overlay android:targetPackage="android" android:isStatic="true" android:priority="900" />
+</manifest>

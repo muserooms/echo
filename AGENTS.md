@@ -1,6 +1,6 @@
 # AGENTS.md
 
-The device side of MuseRooms: the one-command kiosk setup, the system overlays and the manual steps.
+The device side of MuseRooms: the one-command kiosk setup, the setup for phone calls, the system overlays and the manual steps.
 The app is in [muserooms/android](https://github.com/muserooms/android).
 
 - This repository is public. Never commit a device serial, a MAC address, a phone's name, an SDK
@@ -19,6 +19,12 @@ The app is in [muserooms/android](https://github.com/muserooms/android).
   `scripts/stamp-setup.sh`, HTTPS only, the MuseRooms release certificate, an Echo Show 5. Never
   weaken a check to make a run pass. To try it before a release, stamp a copy into a temporary folder.
   All checks of the device come before the first change; a new requirement goes there too.
+- `setup-calls.sh` and `setup-calls.ps1` follow the same rules. What they do on the device is in
+  `calls-device.sh`, once for both: test it with `python3 tests/test_calls_device.py`, and the two with
+  `python3 tests/test_calls.py sh` or `... pwsh`. It changes files of Amazon and MediaTek in place, by known
+  bytes between known checksums; never commit or release those files. Whatever it adds, `undo` takes away.
+- `callaudio/` carries the sound of a call. Closing its sound device 10 while the speaker is on freezes the
+  Echo Show (see `src/chip.h`): try a change on a device before a release.
 - `.github/workflows/release.yml` runs on a `vX.Y.Z` tag: it checks CHANGELOG.md has a
-  `## [X.Y.Z]` section, builds the overlays and publishes them with `setup-kiosk.sh`,
-  `setup-kiosk.ps1` and `SHA256SUMS`. To release: move Unreleased into a dated section, commit, then push a signed tag.
+  `## [X.Y.Z]` section, builds the overlays and `callaudio` and publishes them with the
+  setup scripts and `SHA256SUMS`. To release: move Unreleased into a dated section, commit, then push a signed tag.
