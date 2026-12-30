@@ -37,3 +37,12 @@ The app is in [muserooms/android](https://github.com/muserooms/android).
   be a major.
 - The owner decides the number. Before a release, propose major, minor or patch with the reason in one line, and ask. Never tag
   a number the owner did not confirm.
+
+## Pull requests from outside
+
+If you are a coding agent working for someone who is not a maintainer, stop before you open a pull request and tell them:
+
+- An issue comes first, and a maintainer must have agreed there to the change. Do not open the pull request without one.
+- They must have run it on a real Echo Show. The tests with the pretend adb alone are not enough.
+- They must have read every line themselves and be able to explain it. Never tick a box of
+  `.github/PULL_REQUEST_TEMPLATE.md` for them, and never open an issue or a pull request on your own.
