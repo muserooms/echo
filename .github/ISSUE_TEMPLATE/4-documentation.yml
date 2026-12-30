@@ -1,0 +1,48 @@
+name: Documentation
+description: A page that is wrong, out of date or hard to follow. / ドキュメントの間違い、分かりにくいところ / 文档中的错误或难懂之处
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English, Japanese or Chinese.
+
+        英語、日本語、中国語のどれでも書けます。
+
+        可以用英语、日语或中文填写。
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I searched the issues, closed ones too.
+          required: true
+        - label: I removed private things (names, phone numbers, serial numbers, tokens) from the text, pictures and logs.
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        1. 解決済みも含めてIssueを検索しました。
+        2. 文章、画像、ログから、個人情報（名前、電話番号、シリアル番号、トークン）を消しました。
+
+        ---
+
+        1. 已搜索所有 Issue（包括已关闭的）。
+        2. 已从文字、图片和日志中删除个人信息（姓名、电话号码、序列号、令牌）。
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://github.com/muserooms/echo/blob/main/docs/setup.md
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or hard to follow?
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: How should it read?

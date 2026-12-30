@@ -1,0 +1,71 @@
+name: Question
+description: How to set up an Echo Show. / 準備や設定の質問 / 安装和设置方面的问题
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English, Japanese or Chinese.
+
+        英語、日本語、中国語のどれでも書けます。
+
+        可以用英语、日语或中文填写。
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I searched the issues, closed ones too, and looked in the documents.
+          required: true
+        - label: I removed private things (names, phone numbers, serial numbers, tokens) from the text, pictures and logs.
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        1. 解決済みも含めてIssueを検索し、ドキュメントも確認しました。
+        2. 文章、画像、ログから、個人情報（名前、電話番号、シリアル番号、トークン）を消しました。
+
+        ---
+
+        1. 已搜索所有 Issue（包括已关闭的），也查看了文档。
+        2. 已从文字、图片和日志中删除个人信息（姓名、电话号码、序列号、令牌）。
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried or read?
+  - type: checkboxes
+    id: device
+    attributes:
+      label: Device
+      options:
+        - label: Echo Show 5, 1st generation (checkers)
+        - label: Echo Show 5, 2nd generation (cronos)
+        - label: Echo Spot, 2017 (rook)
+        - label: Echo Show 8, 1st generation (crown)
+        - label: Echo Show 8, 2nd generation (athena)
+        - label: Other
+        - label: None yet
+  - type: input
+    id: other
+    attributes:
+      label: If other, which one?
+      placeholder: Echo Show 10
+  - type: input
+    id: system
+    attributes:
+      label: LineageOS version
+      placeholder: LineageOS 18.1
+  - type: checkboxes
+    id: computer
+    attributes:
+      label: Computer
+      options:
+        - label: Windows
+        - label: macOS
+        - label: Linux
